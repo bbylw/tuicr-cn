@@ -1,0 +1,60 @@
+---
+import CodeBlock from './CodeBlock.astro';
+
+const themes = [
+  'dark', 'light', 'ayu-light', 'ayu-mirage', 'onedark',
+  'github-light', 'github-dark', 'catppuccin-latte', 'catppuccin-frappe',
+  'catppuccin-macchiato', 'catppuccin-mocha', 'everforest-dark', 'everforest-light',
+  'gruvbox-dark', 'gruvbox-light', 'nord-dark', 'nord-light',
+  'nord-dark-high-contrast', 'nord-light-high-contrast', 'solarized-light',
+  'solarized-dark', 'tokyo-night-storm', 'tokyo-night-day',
+];
+---
+
+<section id="config" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+  <div class="max-w-2xl" data-reveal>
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>按你的方式配置</h2>
+    <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      配置文件路径：Linux/macOS 上为 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">~/.config/tuicr/config.toml</code>，Windows 上为 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">%APPDATA%\tuicr\config.toml</code>。
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <div class="min-w-0" data-reveal>
+      <CodeBlock
+        code={`theme = "catppuccin-mocha"
+diff_view = "side-by-side"   # 或 "unified"
+ignore_whitespace = false    # 忽略本地 VCS diff 中的所有空白
+appearance = "system"        # 或 "dark" / "light"
+mouse = true
+leader = ";"                  # 可配置的 leader 快捷键前缀
+editor = "nvim"               # \`e\` / \`:edit\` 使用的编辑器；覆盖 $EDITOR
+comment_vim = false           # 在评审评论框中使用 vim 模态编辑
+relative_line_numbers = false # 在 diff 行号槽显示渲染行的相对距离`}
+        lang="toml"
+        title="config.toml"
+      />
+      <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        完整选项、主题解析优先级、<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">comment_types</code> 语义以及 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">.tuicrignore</code> 规则见
+        <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/CONFIG.md" target="_blank" rel="noopener noreferrer">docs/CONFIG.md</a>。
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 dark:border-white/[0.07] dark:bg-white/[0.02]" data-reveal style="--reveal-delay: 120ms">
+      <h3 class="text-lg font-semibold tracking-tight">内置主题</h3>
+      <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        在 tuicr 内部用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:theme</code> 打开实时预览的主题选择器（<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">/</code> 筛选），<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:theme &lt;name&gt;</code> 直接应用。仅会话内有效，要在 config.toml 中设置才能保留。
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {themes.map((t) => (
+          <code class="rounded-md border border-zinc-950/[0.08] bg-zinc-950/[0.02] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 transition-colors hover:border-accent-500/40 hover:text-accent-600 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-accent-400">{t}</code>
+        ))}
+      </div>
+      <p class="mt-5 border-t border-zinc-950/[0.06] pt-4 text-sm leading-relaxed text-zinc-600 dark:border-white/[0.06] dark:text-zinc-400">
+        <strong class="font-semibold text-zinc-800 dark:text-zinc-200">本地主题</strong>：设置 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">theme = "my-theme"</code> 或运行 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">tuicr --theme my-theme</code>，然后创建 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">~/.config/tuicr/themes/my-theme.toml</code>。本地主题可以引用一个本地 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">syntax_theme = "my-syntax.tmTheme"</code> 文件用于语法高亮。可直接复制的示例见
+        <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/examples/tuicr-teal.toml" target="_blank" rel="noopener noreferrer">examples/tuicr-teal.toml</a> 及配套的
+        <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/examples/tuicr-teal-syntax.tmTheme" target="_blank" rel="noopener noreferrer">tmTheme</a>。
+      </p>
+    </div>
+  </div>
+</section>

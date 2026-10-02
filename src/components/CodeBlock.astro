@@ -1,0 +1,47 @@
+---
+import { codeToHtml } from 'shiki';
+
+interface Props {
+  code: string;
+  lang?: string;
+  title?: string;
+  class?: string;
+}
+
+const { code, lang = 'bash', title, class: className = '' } = Astro.props;
+
+const html = await codeToHtml(code.replace(/\n$/, ''), {
+  lang,
+  themes: { light: 'github-light-default', dark: 'github-dark-default' },
+  defaultColor: false,
+});
+---
+
+<figure class={`overflow-hidden rounded-xl border border-zinc-950/[0.08] bg-ink-950 dark:border-white/[0.08] ${className}`}>
+  {title && (
+    <figcaption class="flex items-center gap-2 border-b border-white/[0.08] px-4 py-2.5">
+      <span class="size-2.5 rounded-full bg-zinc-600"></span>
+      <span class="size-2.5 rounded-full bg-zinc-600"></span>
+      <span class="size-2.5 rounded-full bg-zinc-600"></span>
+      <span class="ml-2 font-mono text-xs text-zinc-400">{title}</span>
+    </figcaption>
+  )}
+  <div class="codeblock overflow-x-auto py-3 text-[0.8125rem] leading-relaxed">
+    <Fragment set:html={html} />
+  </div>
+</figure>
+
+<style is:global>
+  /* is:global：shiki 经 set:html 注入的元素不带 Astro scoped 属性，scoped 样式无法匹配 */
+  .codeblock pre.shiki {
+    background-color: transparent;
+    color: var(--shiki-dark);
+    min-width: max-content;
+    margin: 0;
+    padding: 0 1.25rem;
+  }
+  /* shiki 双主题只输出 CSS 变量，需显式应用到文字；代码块为深色终端风格，始终使用 dark 主题前景色 */
+  .codeblock pre.shiki span {
+    color: var(--shiki-dark);
+  }
+</style>

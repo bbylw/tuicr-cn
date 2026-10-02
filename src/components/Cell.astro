@@ -1,0 +1,21 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+---
+
+{value === 'yes' ? (
+  <Icon name="ph:check-bold" class="size-4 text-accent-500" aria-label="支持" />
+) : value === 'no' ? (
+  <Icon name="ph:x-bold" class="size-4 text-zinc-300 dark:text-zinc-600" aria-label="不支持" />
+) : (
+  <span
+    class={`font-mono text-[0.6875rem] ${value.startsWith('partial') ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500 dark:text-zinc-400'}`}
+  >
+    {value}
+  </span>
+)}

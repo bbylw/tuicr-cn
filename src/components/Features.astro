@@ -1,0 +1,111 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const features = [
+  {
+    icon: 'ph:columns-bold',
+    title: '连续 diff 流',
+    desc: 'GitHub 风格的连续 diff。在一个滚动流里浏览每一个被改动的文件，不必在文件间来回跳转。',
+    span: 'lg:col-span-2',
+  },
+  {
+    icon: 'ph:chat-teardrop-text-bold',
+    title: '四层评论',
+    desc: '在行、区间、文件、评审四个层级添加 PR 风格的评论，覆盖从细节到整体的全部反馈。',
+    span: '',
+  },
+  {
+    icon: 'ph:checks-bold',
+    title: '评审跟踪',
+    desc: '以文件或 hunk 为粒度跟踪审查进度，跨会话持久化保存，下次打开继续。',
+    span: '',
+  },
+  {
+    icon: 'ph:arrow-square-out-bold',
+    title: '六平台导出',
+    desc: '将真实评审推送到 GitHub、GitLab、Gitea、Bitbucket、Azure DevOps 或 Gerrit。',
+    span: '',
+    logos: true,
+  },
+  {
+    icon: 'ph:plugs-connected-bold',
+    title: '多引擎支持',
+    desc: '自动检测 git、jj 和 mercurial。可审查未提交的改动、提交区间，或任意远程 PR。',
+    span: '',
+  },
+];
+
+const diffLines = [
+  { sign: '-', text: 'const verbose = true;', tone: 'del' },
+  { sign: '+', text: 'const verbose = opts.verbose ?? false;', tone: 'add' },
+  { sign: '+', text: 'if (verbose) log("review mode");', tone: 'add' },
+];
+
+const platforms = ['github', 'gitlab', 'gitea', 'bitbucket', 'azuredevops', 'gerrit'];
+---
+
+<section id="features" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+  <div class="max-w-2xl" data-reveal>
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>为终端而生的审查体验</h2>
+    <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      tuicr 把 PR 审查的完整流程搬进终端：浏览、评论、跟踪、提交，一气呵成。
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {features.map((f, i) => (
+      <article
+        class={`group rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-[0_18px_44px_-20px_rgba(9,9,11,0.16)] dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-accent-500/40 dark:hover:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.7)] ${f.span}`}
+        data-reveal
+        style={`--reveal-delay: ${i * 60}ms`}
+      >
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-lg bg-accent-500/10 text-accent-600 transition-colors duration-200 group-hover:bg-accent-500/[0.16] dark:text-accent-400">
+            <Icon name={f.icon} class="size-4.5" />
+          </span>
+          <h3 class="text-lg font-semibold tracking-tight">{f.title}</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{f.desc}</p>
+
+        {f.title === '连续 diff 流' && (
+          <div class="mt-5 overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-ink-950 font-mono text-[0.75rem] leading-6 dark:border-white/[0.08]">
+            {diffLines.map((line) => (
+              <div class={`flex gap-3 px-3 ${line.tone === 'del' ? 'bg-red-500/10 text-red-300' : 'bg-emerald-500/10 text-emerald-300'}`}>
+                <span class="select-none opacity-60">{line.sign}</span>
+                <span>{line.text}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {f.logos && (
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            {platforms.map((p) => (
+              <Icon
+                name={`simple-icons:${p}`}
+                title={p}
+                class="size-5 opacity-70 transition-opacity group-hover:opacity-100"
+              />
+            ))}
+          </div>
+        )}
+
+        {f.title === '评审跟踪' && (
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-md border border-accent-500/30 bg-accent-500/10 px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">src/auth.rs ✓</span>
+            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">hunk 2/5</span>
+            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">跨会话持久化</span>
+          </div>
+        )}
+
+        {f.title === '多引擎支持' && (
+          <div class="mt-5 flex flex-wrap gap-2">
+            {['git', 'jj', 'mercurial'].map((vcs) => (
+              <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">{vcs}</span>
+            ))}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>

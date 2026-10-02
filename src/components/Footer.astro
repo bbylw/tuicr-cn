@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const docsLinks = [
+  { href: 'https://github.com/agavra/tuicr/blob/main/docs/CLI.md', label: 'CLI 文档' },
+  { href: 'https://github.com/agavra/tuicr/blob/main/docs/CONFIG.md', label: '配置文档' },
+  { href: 'https://github.com/agavra/tuicr/blob/main/docs/KEYBINDINGS.md', label: '键绑定参考' },
+  { href: 'https://github.com/agavra/tuicr/blob/main/CONTRIBUTING.md', label: '贡献须知' },
+];
+
+const platformLinks = [
+  { href: 'https://crates.io/crates/tuicr', label: 'Crates.io' },
+  { href: 'https://github.com/agavra/tuicr/releases', label: 'GitHub Releases' },
+  { href: 'https://tuicr.dev', label: 'tuicr.dev' },
+];
+---
+
+<footer class="border-t border-zinc-950/[0.06] dark:border-white/[0.06]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="grid size-8 place-items-center rounded-lg bg-ink-950 dark:bg-accent-400">
+            <Icon name="ph:terminal-bold" class="size-4.5 text-accent-400 dark:text-ink-950" />
+          </span>
+          <span class="font-mono text-lg font-semibold tracking-tight">tuicr</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+          一个带有 vim 键绑定的代码审查 TUI。发音为
+          <span class="font-mono text-[0.8125rem] text-zinc-600 dark:text-zinc-300">“tweaker”</span>。
+        </p>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-x-16 gap-y-8 sm:grid-cols-2" aria-label="页脚导航">
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">文档</h3>
+          <ul class="mt-4 space-y-2.5">
+            {docsLinks.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer"
+                  class="text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">获取</h3>
+          <ul class="mt-4 space-y-2.5">
+            {platformLinks.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener noreferrer"
+                  class="text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-950/[0.06] pt-6 text-xs text-zinc-400 dark:border-white/[0.06] dark:text-zinc-500 sm:flex-row sm:items-center">
+      <p>MIT 许可证</p>
+      <div class="flex items-center gap-4">
+        <p class="font-mono">在终端里审查代码，用 vim 的方式。</p>
+        <a
+          href="#top"
+          aria-label="回到顶部"
+          class="grid size-7 place-items-center rounded-md border border-zinc-950/[0.1] text-zinc-500 transition-colors hover:border-accent-500/40 hover:text-accent-600 dark:border-white/[0.12] dark:text-zinc-400 dark:hover:border-accent-500/40 dark:hover:text-accent-400"
+        >
+          <Icon name="ph:arrow-up-bold" class="size-3.5" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

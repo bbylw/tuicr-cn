@@ -1,0 +1,29 @@
+---
+const items = [
+  'GitHub',
+  'GitLab',
+  'Gitea',
+  'Bitbucket',
+  'Azure DevOps',
+  'Gerrit',
+  '剪贴板导出',
+  'stdout 管道',
+  'vim 键绑定',
+  'git',
+  'jj',
+  'mercurial',
+];
+---
+
+<div class="marquee-band relative overflow-hidden border-y border-zinc-950/[0.06] bg-paper-100 py-4 dark:border-white/[0.06] dark:bg-ink-900" aria-hidden="true">
+  <div class="marquee-track flex w-max">
+    {items.concat(items).map((item) => (
+      <span class="flex items-center">
+        <span class="whitespace-nowrap px-5 font-mono text-sm tracking-wide text-zinc-500 dark:text-zinc-400">{item}</span>
+        <span class="text-accent-500/70">/</span>
+      </span>
+    ))}
+  </div>
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-paper-100 to-transparent dark:from-ink-900"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-paper-100 to-transparent dark:from-ink-900"></div>
+</div>

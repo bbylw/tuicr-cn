@@ -1,0 +1,101 @@
+---
+import Cell from './Cell.astro';
+
+type CellValue = 'yes' | 'no' | 'partial' | string;
+
+interface Row {
+  feature: string;
+  tuicr: CellValue;
+  hunk: CellValue;
+  lumen: CellValue;
+  gh: CellValue;
+  gitdiff: CellValue;
+}
+
+const rows: Row[] = [
+  { feature: 'TUI diff 查看器', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'no' },
+  { feature: '在 TUI 内写评论', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'no' },
+  { feature: 'Vim 键绑定', tuicr: 'yes', hunk: 'no', lumen: 'partial¹', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 GitHub', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'partial²', gitdiff: 'no' },
+  { feature: '推送行内评审到 GitLab', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 Gitea', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 Bitbucket', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 Azure DevOps', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 Gerrit', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '面向代理的 markdown 导出', tuicr: 'yes', hunk: '通过 CLI skill', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: 'git', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'yes' },
+  { feature: 'jj', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'no' },
+  { feature: 'Mercurial (hg)', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '单一静态二进制', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'yes', gitdiff: 'yes' },
+];
+
+const headers = [
+  { key: 'feature', label: '' },
+  { key: 'tuicr', label: 'tuicr' },
+  { key: 'hunk', label: 'hunk', href: 'https://github.com/modem-dev/hunk' },
+  { key: 'lumen', label: 'lumen', href: 'https://github.com/jnsahaj/lumen' },
+  { key: 'gh', label: 'gh pr review' },
+  { key: 'gitdiff', label: 'git diff' },
+];
+
+---
+
+<section id="compare" class="border-y border-zinc-950/[0.06] bg-paper-100/60 py-20 dark:border-white/[0.06] dark:bg-ink-900/60 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>横向对比</h2>
+      <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        与同类工具相比，tuicr 在保持终端体验的同时，覆盖了全部主流代码托管平台的行内评审推送。
+      </p>
+    </div>
+
+    <div class="scroll-x mt-12 overflow-x-auto rounded-xl border border-zinc-950/[0.08] bg-white dark:border-white/[0.08] dark:bg-ink-900" data-reveal>
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-zinc-950/[0.08] dark:border-white/[0.08]">
+            {headers.map((h) => (
+              <th scope="col" class={`px-5 py-4 font-semibold ${h.key === 'tuicr' ? 'border-x border-accent-500/15 bg-accent-500/[0.07]' : ''} ${h.key === 'feature' ? 'sticky left-0 z-10 w-[38%] border-r border-zinc-950/[0.08] bg-white dark:border-white/[0.08] dark:bg-ink-900' : ''}`}>
+                {h.href ? (
+                  <a href={h.href} target="_blank" rel="noopener noreferrer" class="font-mono text-[0.8125rem] text-zinc-500 underline-offset-2 hover:underline dark:text-zinc-400">{h.label}</a>
+                ) : (
+                  <span class={`font-mono text-[0.8125rem] ${h.key === 'tuicr' ? 'font-bold text-accent-600 dark:text-accent-400' : 'text-zinc-500 dark:text-zinc-400'}`}>{h.label}</span>
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="transition-colors hover:bg-paper-100/80 dark:hover:bg-white/[0.03]">
+              <td class="sticky left-0 z-10 border-b border-r border-zinc-950/[0.05] bg-white px-5 py-3.5 text-zinc-700 dark:border-white/[0.05] dark:bg-ink-900 dark:text-zinc-300">{row.feature}</td>
+              <td class="border-b border-x border-accent-500/15 bg-accent-500/[0.07] px-5 py-3.5 dark:border-white/[0.05]">
+                <Cell value={row.tuicr} />
+              </td>
+              <td class="border-b border-zinc-950/[0.05] px-5 py-3.5 dark:border-white/[0.05]">
+                <Cell value={row.hunk} />
+              </td>
+              <td class="border-b border-zinc-950/[0.05] px-5 py-3.5 dark:border-white/[0.05]">
+                <Cell value={row.lumen} />
+              </td>
+              <td class="border-b border-zinc-950/[0.05] px-5 py-3.5 dark:border-white/[0.05]">
+                <Cell value={row.gh} />
+              </td>
+              <td class="border-b border-zinc-950/[0.05] px-5 py-3.5 dark:border-white/[0.05]">
+                <Cell value={row.gitdiff} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5 max-w-3xl space-y-2 text-[0.8125rem] leading-relaxed text-zinc-500 dark:text-zinc-400" data-reveal>
+      <p>
+        <sup>1</sup> Lumen 支持 <code class="font-mono">j</code>/<code class="font-mono">k</code> 导航，但缺少更完整的 vim 模式（可视模式、<code class="font-mono">{'{N}G'}</code>、<code class="font-mono">Ctrl-d</code>/<code class="font-mono">Ctrl-u</code> 等）。
+      </p>
+      <p>
+        <sup>2</sup> <code class="font-mono">gh pr review</code> 仅在评审层级发布 approve/comment/request-changes，没有行内评论。
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+import InstallTabs from './InstallTabs.tsx';
+import CodeBlock from './CodeBlock.astro';
+---
+
+<section id="install" class="border-y border-zinc-950/[0.06] bg-paper-100/60 py-20 dark:border-white/[0.06] dark:bg-ink-900/60 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div class="min-w-0" data-reveal>
+        <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>一条命令，装好即用</h2>
+        <p class="mt-4 max-w-[52ch] text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          单一静态二进制，无运行时依赖。选一种你习惯的方式安装，之后随时用一条命令更新。
+        </p>
+
+        <div class="mt-10">
+          <h3 class="text-lg font-semibold tracking-tight">保持更新</h3>
+          <CodeBlock
+            code={`tuicr update        # 更新当前安装
+tuicr update 0.18.0 # 安装一个已知可用的版本`}
+            lang="bash"
+            title="更新"
+            class="mt-4"
+          />
+          <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">tuicr update</code>
+            在对应包管理器拥有该可执行文件时，会使用 Homebrew、Cargo、Mise 或 Nix profile 来更新；通过安装脚本或手动下载的二进制文件，会在 SHA-256 校验后从对应的 GitHub release 资源原地更新。
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            指定版本号安装支持 Cargo 和直接下载的二进制；Homebrew、Mise、Nix 请使用各自的版本固定流程。
+            <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">nix run</code>
+            属于临时运行而非安装，需要重新运行以使用当前的 flake；或者使用
+            <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">nix profile install github:agavra/tuicr</code>
+            进行安装，这样 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">tuicr update</code> 就能升级它。
+          </p>
+        </div>
+      </div>
+
+      <div class="min-w-0 space-y-6" data-reveal style="--reveal-delay: 120ms">
+        <InstallTabs client:load />
+
+        <details class="group rounded-xl border border-zinc-950/[0.08] bg-white/60 open:bg-white dark:border-white/[0.08] dark:bg-white/[0.02] dark:open:bg-white/[0.03]">
+          <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold">
+            其他安装方式
+            <span class="text-zinc-400 transition-transform group-open:rotate-45 [&::-webkit-details-marker]:hidden">+</span>
+          </summary>
+          <div class="space-y-4 border-t border-zinc-950/[0.06] px-5 py-4 dark:border-white/[0.06]">
+            <div>
+              <p class="mb-2 font-mono text-xs text-zinc-400">Cargo / Mise / Nix</p>
+              <CodeBlock
+                code={`cargo install tuicr
+mise use github:agavra/tuicr
+nix run github:agavra/tuicr`}
+                lang="bash"
+              />
+            </div>
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              预编译二进制见 <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>。Linux 版本包含动态链接的 GNU 变体和静态 musl 变体。
+            </p>
+            <div>
+              <p class="mb-2 font-mono text-xs text-zinc-400">从源码安装</p>
+              <CodeBlock
+                code={`git clone https://github.com/agavra/tuicr.git
+cd tuicr
+cargo install --path .`}
+                lang="bash"
+              />
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

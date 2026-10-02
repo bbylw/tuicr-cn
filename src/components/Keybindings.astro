@@ -1,0 +1,84 @@
+---
+const groups = [
+  {
+    title: '导航',
+    items: [
+      { keys: ['j', 'k'], desc: '下 / 上' },
+      { keys: ['Ctrl-d', 'Ctrl-u'], desc: '半页下 / 半页上' },
+      { keys: ['g', 'G'], desc: '顶部 / 底部' },
+      { keys: ['{', '}'], desc: '上一个 / 下一个文件' },
+      { keys: ['[', ']'], desc: '上一个 / 下一个 hunk' },
+      { keys: ['m', 'M'], desc: '下一条 / 上一条评论' },
+    ],
+  },
+  {
+    title: '搜索与筛选',
+    items: [
+      { keys: ['/'], desc: '搜索 diff、文件树或帮助，取决于当前聚焦 / 打开的对象（不区分大小写）' },
+      { keys: ['n', 'N'], desc: '下一个 / 上一个搜索匹配（循环）；匹配保持高亮，Esc 清除' },
+      { keys: ['i', 'e'], desc: '（文件树）按正则把文件筛入 / 筛出，同时收窄文件树和 diff' },
+      { keys: ['I', 'E'], desc: '（文件树）清除包含 / 排除筛选器' },
+    ],
+  },
+  {
+    title: '评论与审查',
+    items: [
+      { keys: ['c', 'C'], desc: '添加行 / 文件评论' },
+      { keys: ['v', 'V'], desc: '可视模式（区间评论）' },
+      { keys: ['r'], desc: '切换文件已审查' },
+      { keys: ['R'], desc: '切换 hunk 已审查' },
+      { keys: ['e'], desc: '在 $EDITOR 中打开聚焦的文件（PR 审查时为 PR 的修订版）' },
+      { keys: ['y'], desc: '复制评审到剪贴板' },
+    ],
+  },
+  {
+    title: '命令',
+    items: [
+      { keys: [':edit'], desc: '在 $EDITOR 中打开聚焦的文件' },
+      { keys: [':submit'], desc: '推送评审到 GitHub、GitLab、Gitea、Bitbucket、Azure DevOps 或 Gerrit' },
+      { keys: [':theme'], desc: '打开实时预览的主题选择器（/ 筛选）；:theme <name> 直接应用' },
+      { keys: ['Tab'], desc: '在 : 提示符中补全或循环命令' },
+      { keys: ['?'], desc: '切换完整帮助' },
+    ],
+  },
+];
+---
+
+<section id="keybindings" class="border-y border-zinc-950/[0.06] bg-paper-100/60 py-20 dark:border-white/[0.06] dark:bg-ink-900/60 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>键绑定速查</h2>
+      <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        首次使用的速查表。在 tuicr 内部按 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">?</code> 查看完整参考。
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      {groups.map((group, gi) => (
+        <div
+          class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 dark:border-white/[0.07] dark:bg-white/[0.02]"
+          data-reveal
+          style={`--reveal-delay: ${gi * 80}ms`}
+        >
+          <h3 class="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">{group.title}</h3>
+          <ul class="space-y-3.5">
+            {group.items.map((item) => (
+              <li class="flex items-start justify-between gap-4">
+                <p class="text-sm leading-snug text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+                <p class="flex shrink-0 flex-wrap justify-end gap-1.5">
+                  {item.keys.map((k) => (
+                    <kbd class="select-none rounded-md border border-zinc-950/[0.1] bg-paper-100 px-2 py-1 font-mono text-[0.6875rem] font-medium text-zinc-700 shadow-[0_1px_0_rgba(0,0,0,0.06)] dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-zinc-200 dark:shadow-[0_1px_0_rgba(255,255,255,0.08)]">{k}</kbd>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-6 text-sm text-zinc-500 dark:text-zinc-400" data-reveal>
+      完整参考见 <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/KEYBINDINGS.md" target="_blank" rel="noopener noreferrer">docs/KEYBINDINGS.md</a>。
+    </p>
+  </div>
+</section>
