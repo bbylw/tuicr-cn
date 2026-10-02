@@ -40,7 +40,7 @@ const links = [
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub 仓库"
-        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-[background-color,color,scale] hover:bg-zinc-900/[0.04] hover:text-zinc-900 active:scale-95 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
       >
         <Icon name="simple-icons:github" class="size-5" />
       </a>
@@ -50,7 +50,7 @@ const links = [
         type="button"
         aria-label="打开菜单"
         aria-expanded="false"
-        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50 lg:hidden"
+        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-[background-color,color,scale] hover:bg-zinc-900/[0.04] hover:text-zinc-900 active:scale-95 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50 lg:hidden"
       >
         <Icon name="ph:list-bold" class="size-5" id="menu-icon-open" />
         <Icon name="ph:x-bold" class="hidden size-5" id="menu-icon-close" />
@@ -58,19 +58,23 @@ const links = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-zinc-950/[0.06] bg-paper-50/95 backdrop-blur-md dark:border-white/[0.06] dark:bg-ink-950/95 lg:hidden">
-    <ul class="space-y-0.5 px-4 py-3">
-      {links.map((l) => (
-        <li>
-          <a
-            href={l.href}
-            class="block rounded-md px-3 py-2.5 text-sm text-zinc-700 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
-          >
-            {l.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+  <div id="mobile-menu" class="bg-paper-50/95 backdrop-blur-md dark:bg-ink-950/95 lg:hidden">
+    <div>
+      <div class="px-4 py-3">
+        <ul class="space-y-0.5">
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="block rounded-md px-3 py-2.5 text-sm text-zinc-700 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -83,7 +87,7 @@ const links = [
     const header = document.querySelector('.site-header');
 
     const setMenu = (open) => {
-      menu?.classList.toggle('hidden', !open);
+      menu?.classList.toggle('is-open', open);
       toggle?.setAttribute('aria-expanded', String(open));
       openIcon?.classList.toggle('hidden', open);
       closeIcon?.classList.toggle('hidden', !open);

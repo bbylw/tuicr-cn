@@ -51,7 +51,7 @@ const workflow = [
 
   <div class="mt-12 grid gap-4 md:grid-cols-3" data-reveal>
     {clusters.map((cluster) => (
-      <div class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-5 dark:border-white/[0.07] dark:bg-white/[0.02]">
+      <div class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-[0_18px_44px_-20px_rgba(9,9,11,0.16)] dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-accent-500/40 dark:hover:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.7)]">
         <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
           {cluster.title}
         </h3>
