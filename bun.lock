@@ -9,6 +9,8 @@
         "@fontsource-variable/geist": "^6.0.0",
         "@fontsource-variable/jetbrains-mono": "^6.0.0",
         "@fontsource-variable/noto-sans-sc": "^6.0.0",
+        "@fontsource-variable/noto-serif-sc": "^6.0.0",
+        "@fontsource/instrument-serif": "^6.0.0",
         "@iconify-json/ph": "^1.2.2",
         "@iconify-json/simple-icons": "^1.2.107",
         "@phosphor-icons/react": "^2.1.10",
@@ -119,6 +121,10 @@
     "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.0", "https://registry.npmmirror.com/@fontsource-variable/jetbrains-mono/-/jetbrains-mono-6.0.0.tgz", {}, "sha512-AT+eaG6UbSPcSRfaavnNI7qQMYWUW8lZEOM88VXM5LnTjCyIcLEkQvq8SK2/tvMpSUnBB3m40Ac6WoqhVR4eXg=="],
 
     "@fontsource-variable/noto-sans-sc": ["@fontsource-variable/noto-sans-sc@6.0.0", "https://registry.npmmirror.com/@fontsource-variable/noto-sans-sc/-/noto-sans-sc-6.0.0.tgz", {}, "sha512-7ukq47X81+lp2uwxGYx6dETci1sVB0NifOSPudREu93I00wl4BWDehfxy9s3PKLniLbu/xQefFqWTbbMC8mZrg=="],
+
+    "@fontsource-variable/noto-serif-sc": ["@fontsource-variable/noto-serif-sc@6.0.0", "https://registry.npmmirror.com/@fontsource-variable/noto-serif-sc/-/noto-serif-sc-6.0.0.tgz", {}, "sha512-ETxETM+Xou14fzeartXyQHnrS01t0NimzlacqS2puZuVp7Oav4kK8Xfs0FJ34cYl3kYlTc862S8u04BD4ClyYw=="],
+
+    "@fontsource/instrument-serif": ["@fontsource/instrument-serif@6.0.0", "https://registry.npmmirror.com/@fontsource/instrument-serif/-/instrument-serif-6.0.0.tgz", {}, "sha512-pUP1DxGYTtO3t8fmo7wSJwQa5wXtvyG+As1nTWqtwGuIdvfowd2TKgqTMiL7Vo3lKHsPr8bHi2vGLiCGhDBhXw=="],
 
     "@iconify-json/ph": ["@iconify-json/ph@1.2.2", "https://registry.npmmirror.com/@iconify-json/ph/-/ph-1.2.2.tgz", { "dependencies": { "@iconify/types": "*" } }, "sha512-PgkEZNtqa8hBGjHXQa4pMwZa93hmfu8FUSjs/nv4oUU6yLsgv+gh9nu28Kqi8Fz9CCVu4hj1MZs9/60J57IzFw=="],
 

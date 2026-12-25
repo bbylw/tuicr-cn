@@ -1,0 +1,58 @@
+---
+const sections = [
+  { id: 'features', n: '01', label: '功能' },
+  { id: 'install', n: '02', label: '安装' },
+  { id: 'quickstart', n: '03', label: '上手' },
+  { id: 'compare', n: '04', label: '对比' },
+  { id: 'export', n: '05', label: '导出' },
+  { id: 'integrators', n: '06', label: '集成' },
+  { id: 'config', n: '07', label: '配置' },
+  { id: 'keybindings', n: '08', label: '键位' },
+];
+---
+
+<nav class="section-rail" aria-label="章节索引">
+  {sections.map((s) => (
+    <a href={`#${s.id}`} data-rail-link={s.id}>
+      <span>{s.n}</span>
+      <span>{s.label}</span>
+    </a>
+  ))}
+</nav>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = Array.from(document.querySelectorAll('[data-rail-link]'));
+    const byId = new Map(links.map((link) => [link.getAttribute('data-rail-link'), link]));
+    const sections = Array.from(document.querySelectorAll('section[id]')).filter((section) =>
+      byId.has(section.id)
+    );
+
+    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.remove('is-active'));
+          byId.get(entry.target.id)?.classList.add('is-active');
+        });
+      },
+      { rootMargin: '-38% 0px -55% 0px', threshold: 0 }
+    );
+
+    sections.forEach((section) => spy.observe(section));
+
+    const rail = document.querySelector('.section-rail');
+    const footer = document.querySelector('footer');
+    if (rail && footer && 'IntersectionObserver' in window) {
+      const footerSpy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => rail.classList.toggle('is-hidden', entry.isIntersecting));
+        },
+        { threshold: 0.04 }
+      );
+      footerSpy.observe(footer);
+    }
+  });
+</script>

@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import SectionRail from '../components/SectionRail.astro';
 import Footer from '../components/Footer.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
-import { Icon } from 'astro-icon/components';
 
 interface Props {
   title: string;
@@ -20,9 +20,9 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Cpath d='M9 10l6 6-6 6' stroke='%2334d399' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 22h6' stroke='%2334d399' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b0f0d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f0d'/%3E%3Cpath d='M9 10l6 6-6 6' stroke='%237bd6b3' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 22h6' stroke='%237bd6b3' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -37,13 +37,14 @@ const { title, description } = Astro.props;
     </script>
   </head>
 
-  <body class="bg-paper-50 font-sans text-zinc-900 antialiased dark:bg-ink-950 dark:text-zinc-100">
+  <body class="bg-canvas font-sans text-fg antialiased">
     <Nav>
       <ThemeToggle client:load />
     </Nav>
+    <SectionRail />
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-canvas focus:shadow-lg"
       >跳到主要内容</a
     >
     <main id="main" tabindex="-1" class="focus:outline-none">

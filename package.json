@@ -13,6 +13,8 @@
     "@fontsource-variable/geist": "^6.0.0",
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
     "@fontsource-variable/noto-sans-sc": "^6.0.0",
+    "@fontsource-variable/noto-serif-sc": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.107",
     "@phosphor-icons/react": "^2.1.10",

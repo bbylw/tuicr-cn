@@ -1,0 +1,25 @@
+---
+interface Props {
+  index: string;
+  kicker: string;
+  title: string;
+  en?: string;
+  intro?: string;
+}
+
+const { index, kicker, title, en, intro } = Astro.props;
+---
+
+<header data-reveal>
+  <div class="flex items-center gap-4 border-t border-line pt-3">
+    <span class="index-code">{index}</span>
+    <span class="eyebrow">{kicker}</span>
+    {en && <span class="serif-en ml-auto hidden text-lg text-muted/80 sm:block">{en}</span>}
+  </div>
+  <div class="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
+    <h2 class="display text-[clamp(2.5rem,5.4vw,4.8rem)] text-balance">{title}</h2>
+    {intro && (
+      <p class="max-w-[46ch] text-sm leading-7 text-fg-soft lg:pb-1.5">{intro}</p>
+    )}
+  </div>
+</header>

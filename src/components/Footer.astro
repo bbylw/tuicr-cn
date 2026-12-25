@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import CopyCommand from './CopyCommand.tsx';
 
 const docsLinks = [
   { href: 'https://github.com/agavra/tuicr/blob/main/docs/CLI.md', label: 'CLI 文档' },
@@ -10,51 +11,80 @@ const docsLinks = [
   { href: 'https://github.com/agavra/tuicr/blob/main/CONTRIBUTING.md', label: '贡献须知' },
 ];
 
-const platformLinks = [
-  { href: 'https://crates.io/crates/tuicr', label: 'Crates.io' },
+const getLinks = [
+  { href: 'https://github.com/agavra/tuicr', label: 'GitHub' },
   { href: 'https://github.com/agavra/tuicr/releases', label: 'GitHub Releases' },
+  { href: 'https://crates.io/crates/tuicr', label: 'Crates.io' },
   { href: 'https://tuicr.dev', label: 'tuicr.dev' },
+];
+
+const indexLinks = [
+  { href: '#features', label: '功能', n: '01' },
+  { href: '#install', label: '安装', n: '02' },
+  { href: '#quickstart', label: '上手', n: '03' },
+  { href: '#compare', label: '对比', n: '04' },
+  { href: '#export', label: '导出', n: '05' },
+  { href: '#integrators', label: '集成', n: '06' },
+  { href: '#config', label: '配置', n: '07' },
+  { href: '#keybindings', label: '键位', n: '08' },
 ];
 ---
 
-<footer class="border-t border-zinc-950/[0.06] dark:border-white/[0.06]">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-      <div class="max-w-sm">
-        <a href="#top" class="flex items-center gap-2.5">
-          <span class="grid size-8 place-items-center rounded-lg bg-ink-950 dark:bg-accent-400">
-            <Icon name="ph:terminal-bold" class="size-4.5 text-accent-400 dark:text-ink-950" />
+<footer class="theme-ink border-t border-white/10 bg-[#0b0f0d]">
+  <div class="shell">
+    <div class="grid gap-12 border-b border-white/10 py-14 lg:grid-cols-[1.05fr_1.35fr] lg:gap-16">
+      <div class="min-w-0">
+        <a href="#top" class="group inline-flex items-center gap-3" aria-label="tuicr 首页">
+          <span class="grid size-9 place-items-center border border-white/15 bg-white/[0.04] transition-colors group-hover:border-[#7bd6b3]/60">
+            <Icon name="ph:terminal-bold" class="size-4 text-[#8ad9ba]" />
           </span>
-          <span class="font-mono text-lg font-semibold tracking-tight">tuicr</span>
+          <span class="font-mono text-lg font-semibold tracking-tight text-[#f1ebdf]">tuicr</span>
+          <span class="border border-white/12 px-2 py-1 font-mono text-[0.5625rem] tracking-[0.08em] text-white/40">v0.31.0</span>
         </a>
-        <p class="mt-4 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-          一个带有 vim 键绑定的代码审查 TUI。发音为
-          <span class="font-mono text-[0.8125rem] text-zinc-600 dark:text-zinc-300">“tweaker”</span>。
+
+        <p class="display mt-8 text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.02] text-[#f1ebdf]">
+          在终端里，<br />把代码审完。
         </p>
+        <p class="serif-en mt-3 text-xl text-white/40 sm:text-2xl">review, then get back to work.</p>
+
+        <div class="mt-8 max-w-[30rem]">
+          <CopyCommand command="curl -fsSL tuicr.dev/install.sh | sh" label="INSTALL TUICR" />
+        </div>
       </div>
 
-      <nav class="grid grid-cols-2 gap-x-10 gap-y-8 sm:gap-x-16" aria-label="页脚导航">
+      <nav class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3" aria-label="页脚导航">
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">文档</h3>
+          <h2 class="font-mono text-[0.5625rem] tracking-[0.16em] text-white/35">文档</h2>
           <ul class="mt-4 space-y-2.5">
-            {docsLinks.map((l) => (
+            {docsLinks.map((link) => (
               <li>
-                <a href={l.href} target="_blank" rel="noopener noreferrer"
-                  class="text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50">
-                  {l.label}
+                <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] text-white/55 transition-colors hover:text-[#bdebd7]">
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">获取</h3>
+          <h2 class="font-mono text-[0.5625rem] tracking-[0.16em] text-white/35">获取</h2>
           <ul class="mt-4 space-y-2.5">
-            {platformLinks.map((l) => (
+            {getLinks.map((link) => (
               <li>
-                <a href={l.href} target="_blank" rel="noopener noreferrer"
-                  class="text-sm text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50">
-                  {l.label}
+                <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] text-white/55 transition-colors hover:text-[#bdebd7]">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <h2 class="font-mono text-[0.5625rem] tracking-[0.16em] text-white/35">索引</h2>
+          <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-1">
+            {indexLinks.map((link) => (
+              <li>
+                <a href={link.href} class="group inline-flex items-baseline gap-2 text-[0.8125rem] text-white/55 transition-colors hover:text-[#bdebd7]">
+                  <span class="font-mono text-[0.5rem] text-white/25 group-hover:text-[#7bd6b3]">{link.n}</span>
+                  {link.label}
                 </a>
               </li>
             ))}
@@ -63,18 +93,33 @@ const platformLinks = [
       </nav>
     </div>
 
-    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-950/[0.06] pt-6 text-xs text-zinc-400 dark:border-white/[0.06] dark:text-zinc-500 sm:flex-row sm:items-center">
+    <div class="grid gap-5 border-b border-white/10 py-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-10">
+      <a
+        href="https://www.coderabbit.ai/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex w-fit items-center gap-4 border border-white/12 bg-white/[0.03] px-4 py-3 transition-colors hover:border-[#7bd6b3]/40"
+        aria-label="CodeRabbit"
+      >
+        <img
+          src="https://raw.githubusercontent.com/agavra/tuicr/main/public/sponsors/coderabbit-dark.svg"
+          alt="CodeRabbit"
+          height="28"
+          loading="lazy"
+          class="h-7 w-auto max-w-[12rem] object-contain"
+        />
+      </a>
+      <p class="max-w-[56ch] text-[0.75rem] leading-6 text-white/40">
+        <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-[#8ad9ba]">REVIEW PARTNER</span>
+        <span class="mx-2 text-white/15">/</span>
+        感谢赞助者让 tuicr 的开发得以持续，我在这里做的事能被认可，这对我意义重大。
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 py-6 font-mono text-[0.5625rem] tracking-[0.06em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
       <p>MIT 许可证</p>
-      <div class="flex items-center gap-4">
-        <p class="font-mono">在终端里审查代码，用 vim 的方式。</p>
-        <a
-          href="#top"
-          aria-label="回到顶部"
-          class="grid size-7 place-items-center rounded-md border border-zinc-950/[0.1] text-zinc-500 transition-[color,border-color,scale] hover:border-accent-500/40 hover:text-accent-600 active:scale-90 dark:border-white/[0.12] dark:text-zinc-400 dark:hover:border-accent-500/40 dark:hover:text-accent-400"
-        >
-          <Icon name="ph:arrow-up-bold" class="size-3.5" />
-        </a>
-      </div>
+      <p>在终端里审查代码，用 vim 的方式。</p>
+      <a href="#top" class="w-fit border border-white/12 px-2.5 py-1.5 text-white/45 transition-colors hover:border-[#7bd6b3]/40 hover:text-[#bdebd7]">TOP</a>
     </div>
   </div>
 </footer>

@@ -1,54 +1,61 @@
 ---
 import { Icon } from 'astro-icon/components';
+import SectionHead from './SectionHead.astro';
 
 const features = [
   {
-    icon: 'ph:columns-bold',
+    id: 'stream',
+    icon: 'ph:rows-bold',
+    meta: 'CONTINUOUS DIFF',
     title: '连续 diff 流',
-    desc: 'GitHub 风格的连续 diff。每个改动文件在同一个滚动流里经过，用 { 和 } 在文件之间跳转。',
-    span: 'lg:col-span-2',
+    desc: 'GitHub 风格的连续 diff。每个改动文件在同一个滚动流里经过，用花括号在文件之间跳转。',
   },
   {
+    id: 'untracked',
     icon: 'ph:file-plus-bold',
+    meta: 'UNTRACKED FILES',
     title: '未跟踪文件并排',
     desc: '未跟踪文件与代码并排出现；用 -r 与 --file 把本地笔记、清单放进同一条 diff 流，评论会一起导出。',
-    span: '',
   },
   {
+    id: 'comments',
     icon: 'ph:chat-teardrop-text-bold',
+    meta: 'PR-STYLE COMMENTS',
     title: 'PR 风格评论',
     desc: '在行、区间、文件、评审四个层级评论。可视模式选中多行后按 s，直接写出可应用的代码建议。',
-    span: '',
   },
   {
+    id: 'generated',
     icon: 'ph:file-code-bold',
+    meta: 'NOISE CONTROL',
     title: '生成文件默认折叠',
     desc: '.gitattributes 标记的生成文件默认折叠成一行，按 Space 展开；代码噪声不再淹没真正的改动。',
-    span: '',
   },
   {
+    id: 'tracking',
     icon: 'ph:checks-bold',
+    meta: 'REVIEW PROGRESS',
     title: '评审跟踪',
     desc: '以文件或 hunk 为粒度标记已审查，进度跨会话保留。重新打开同一目标，评论和标记都还在。',
-    span: '',
   },
   {
+    id: 'engines',
     icon: 'ph:plugs-connected-bold',
+    meta: 'VCS ENGINES',
     title: '多引擎与 stdin',
     desc: '自动检测 git、jj 和 Mercurial；未提交改动、提交区间、stdin diff 或任意 forge 的 PR/MR 都能进入同一个界面。',
-    span: '',
   },
   {
+    id: 'exits',
     icon: 'ph:paper-plane-tilt-bold',
+    meta: 'TWO EXITS',
     title: '两条出口',
-    desc: '把真实行内评审推送到 GitHub、GitLab、Gitea/Forgejo、Bitbucket、Azure DevOps 或 Gerrit；也可以复制带编号的 markdown，交给任意编码代理。',
-    span: 'lg:col-span-2',
-    logos: true,
+    desc: '把真实行内评审推送到六个 forge；也可以复制带编号的 markdown，交给任意编码代理。',
   },
 ];
 
 const diffLines = [
-  { sign: '-', text: 'const verbose = true;', tone: 'del' },
+  { sign: '−', text: 'const verbose = true;', tone: 'del' },
   { sign: '+', text: 'const verbose = opts.verbose ?? false;', tone: 'add' },
   { sign: '+', text: 'if (verbose) log("review mode");', tone: 'add' },
 ];
@@ -56,93 +63,138 @@ const diffLines = [
 const platforms = ['github', 'gitlab', 'gitea', 'bitbucket', 'azuredevops', 'gerrit'];
 ---
 
-<section id="features" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-  <div class="max-w-2xl" data-reveal>
-    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>为终端而生的审查体验</h2>
-    <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-      tuicr 把 PR 审查的完整流程搬进终端：浏览、评论、跟踪、提交，一气呵成。
-    </p>
-  </div>
+<section id="features" class="section bg-canvas">
+  <div class="shell">
+    <SectionHead
+      index="01"
+      kicker="CAPABILITIES"
+      title="为终端而生的审查体验。"
+      en="the whole review loop, in one flow."
+      intro="tuicr 把 PR 审查的完整流程搬进终端：浏览、评论、跟踪、提交，一气呵成。"
+    />
 
-  <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-    {features.map((f, i) => (
-      <article
-        class={`group rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-[0_18px_44px_-20px_rgba(9,9,11,0.16)] dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-accent-500/40 dark:hover:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.7)] ${f.span}`}
-        data-reveal
-        style={`--reveal-delay: ${i * 60}ms`}
-      >
-        <div class="flex items-center gap-3">
-          <span class="grid size-9 place-items-center rounded-lg bg-accent-500/10 text-accent-600 transition-colors duration-200 group-hover:bg-accent-500/[0.16] dark:text-accent-400">
-            <Icon name={f.icon} class="size-4.5" />
-          </span>
-          <h3 class="text-lg font-semibold tracking-tight">{f.title}</h3>
+    <div class="mt-14 grid gap-10 lg:grid-cols-[0.32fr_0.68fr] lg:gap-16">
+      <aside class="hidden h-fit lg:sticky lg:top-28 lg:block" data-reveal>
+        <div class="flex items-end justify-between border-t border-line-strong pt-4">
+          <div>
+            <p class="eyebrow">SEVEN SURFACES</p>
+            <p class="display mt-2 text-7xl leading-none text-fg">07</p>
+          </div>
+          <p class="mb-1 font-mono text-[0.5625rem] tracking-[0.14em] text-muted">CAPABILITIES</p>
         </div>
-        <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{f.desc}</p>
+        <p class="mt-5 max-w-[28ch] text-sm leading-6 text-fg-soft">
+          每一项都服务于同一个动作：把注意力留在 diff 上。
+        </p>
+        <ol class="mt-7 border-t border-line">
+          {features.map((f, i) => (
+            <li>
+              <a
+                href={`#cap-${f.id}`}
+                class="group flex items-baseline gap-3 border-b border-line py-2.5 text-[0.8125rem] text-fg-soft transition-colors hover:text-accent"
+              >
+                <span class="font-mono text-[0.5625rem] text-muted group-hover:text-accent">0{i + 1}</span>
+                <span>{f.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </aside>
 
-        {f.title === '连续 diff 流' && (
-          <div class="mt-5 overflow-hidden rounded-lg border border-zinc-950/[0.08] bg-ink-950 font-mono text-[0.75rem] leading-6 dark:border-white/[0.08]">
-            {diffLines.map((line) => (
-              <div class={`flex gap-3 px-3 ${line.tone === 'del' ? 'bg-red-500/10 text-red-300' : 'bg-emerald-500/10 text-emerald-300'}`}>
-                <span class="select-none opacity-60">{line.sign}</span>
-                <span>{line.text}</span>
+      <div class="border-t border-line-strong">
+        {features.map((f, i) => (
+          <article id={`cap-${f.id}`} class="scroll-mt-28 border-b border-line py-7" data-reveal style={`--reveal-delay: ${i * 40}ms`}>
+            <div class="grid gap-4 sm:grid-cols-[2.4rem_minmax(0,1fr)]">
+              <span class="pt-1 font-mono text-[0.625rem] tracking-[0.1em] text-accent">0{i + 1}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <div class="flex items-center gap-2.5">
+                    <Icon name={f.icon} class="size-4 text-muted" />
+                    <h3 class="font-serif text-[1.4rem] font-medium tracking-tight text-fg">{f.title}</h3>
+                  </div>
+                  <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-muted">{f.meta}</span>
+                </div>
+                <p class="mt-3 text-sm leading-7 text-fg-soft">{f.desc}</p>
+
+                {f.id === 'stream' && (
+                  <div class="mt-4 overflow-hidden border border-white/10 bg-ink-950">
+                    <div class="flex items-center justify-between border-b border-white/10 px-3 py-2 font-mono text-[0.5625rem] text-white/40">
+                      <span>src/flags.ts</span>
+                      <span>+3 −1</span>
+                    </div>
+                    <div class="py-2 font-mono text-[0.6875rem] leading-6">
+                      {diffLines.map((line) => (
+                        <div class={`flex gap-3 px-3 ${line.tone === 'del' ? 'bg-[#d16a55]/10 text-[#e3b3a4]' : 'bg-[#7bd6b3]/10 text-[#b9e6d2]'}`}>
+                          <span class="select-none opacity-60">{line.sign}</span>
+                          <span class="whitespace-pre">{line.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {f.id === 'untracked' && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {['notes.md', 'checklist.md', '+ untracked'].map((file) => (
+                      <span class="border border-line bg-surface px-2.5 py-1.5 font-mono text-[0.625rem] text-fg-soft">{file}</span>
+                    ))}
+                  </div>
+                )}
+
+                {f.id === 'comments' && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {['c 行评论', 'v 区间', 's 代码建议'].map((key) => (
+                      <span class="kbd">{key}</span>
+                    ))}
+                  </div>
+                )}
+
+                {f.id === 'generated' && (
+                  <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="border border-line bg-surface px-2.5 py-1.5 font-mono text-[0.625rem] text-fg-soft">[generated]</span>
+                    <span class="kbd">Space 展开</span>
+                    <span class="font-mono text-[0.5625rem] text-muted">默认折叠为一行</span>
+                  </div>
+                )}
+
+                {f.id === 'tracking' && (
+                  <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 border border-accent/30 bg-accent-soft px-2.5 py-1.5 font-mono text-[0.625rem] text-accent">
+                      src/auth.rs
+                      <span class="text-accent">✓</span>
+                    </span>
+                    <span class="font-mono text-[0.5625rem] text-muted">hunk 2 / 5</span>
+                    <span class="h-1 w-24 overflow-hidden bg-line">
+                      <span class="block h-full w-2/5 bg-accent"></span>
+                    </span>
+                    <span class="font-mono text-[0.5625rem] text-muted">跨会话保留</span>
+                  </div>
+                )}
+
+                {f.id === 'engines' && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {['git', 'jj', 'mercurial', 'stdin'].map((vcs) => (
+                      <span class="border border-line bg-surface px-2.5 py-1.5 font-mono text-[0.625rem] text-fg-soft">{vcs}</span>
+                    ))}
+                  </div>
+                )}
+
+                {f.id === 'exits' && (
+                  <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-3 text-fg-soft">
+                      {platforms.map((p) => (
+                        <Icon name={`simple-icons:${p}`} title={p} class="size-[1.1rem] opacity-75" />
+                      ))}
+                    </div>
+                    <span class="h-4 w-px bg-line"></span>
+                    <span class="kbd">y · :clip</span>
+                    <span class="font-mono text-[0.625rem] text-muted">--stdout</span>
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
-        )}
-
-        {f.title === '未跟踪文件并排' && (
-          <div class="mt-5 flex flex-wrap gap-2">
-            {['notes.md', 'checklist.md', '+ untracked'].map((file) => (
-              <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">{file}</span>
-            ))}
-          </div>
-        )}
-
-        {f.title === 'PR 风格评论' && (
-          <div class="mt-5 flex flex-wrap gap-2">
-            {['c 行评论', 'v 区间', 's 代码建议'].map((key) => (
-              <span class="rounded-md border border-accent-500/25 bg-accent-500/[0.07] px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">{key}</span>
-            ))}
-          </div>
-        )}
-
-        {f.title === '生成文件默认折叠' && (
-          <div class="mt-5 flex flex-wrap items-center gap-2">
-            <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">[generated]</span>
-            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">Space 展开</span>
-          </div>
-        )}
-
-        {f.logos && (
-          <div class="mt-5 flex flex-wrap items-center gap-3">
-            {platforms.map((p) => (
-              <Icon
-                name={`simple-icons:${p}`}
-                title={p}
-                class="size-5 opacity-70 transition-opacity group-hover:opacity-100"
-              />
-            ))}
-            <span class="ml-1 rounded-md border border-accent-500/25 bg-accent-500/[0.07] px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">y · :clip</span>
-            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">--stdout</span>
-          </div>
-        )}
-
-        {f.title === '评审跟踪' && (
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="rounded-md border border-accent-500/30 bg-accent-500/10 px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">src/auth.rs ✓</span>
-            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">hunk 2/5</span>
-            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">跨会话持久化</span>
-          </div>
-        )}
-
-        {f.title === '多引擎与 stdin' && (
-          <div class="mt-5 flex flex-wrap gap-2">
-            {['git', 'jj', 'mercurial', 'stdin'].map((vcs) => (
-              <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">{vcs}</span>
-            ))}
-          </div>
-        )}
-      </article>
-    ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   </div>
 </section>

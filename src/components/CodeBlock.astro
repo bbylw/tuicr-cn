@@ -6,9 +6,10 @@ interface Props {
   lang?: string;
   title?: string;
   class?: string;
+  wrap?: boolean;
 }
 
-const { code, lang = 'bash', title, class: className = '' } = Astro.props;
+const { code, lang = 'bash', title, class: className = '', wrap = false } = Astro.props;
 
 const html = await codeToHtml(code.replace(/\n$/, ''), {
   lang,
@@ -17,16 +18,16 @@ const html = await codeToHtml(code.replace(/\n$/, ''), {
 });
 ---
 
-<figure class={`overflow-hidden rounded-xl border border-zinc-950/[0.08] bg-ink-950 dark:border-white/[0.08] ${className}`}>
+<figure class={`overflow-hidden border border-white/10 bg-ink-950 ${wrap ? 'codeblock-wrap' : ''} ${className}`}>
   {title && (
-    <figcaption class="flex items-center gap-2 border-b border-white/[0.08] px-4 py-2.5">
-      <span class="size-2.5 rounded-full bg-zinc-600"></span>
-      <span class="size-2.5 rounded-full bg-zinc-600"></span>
-      <span class="size-2.5 rounded-full bg-zinc-600"></span>
-      <span class="ml-2 font-mono text-xs text-zinc-400">{title}</span>
+    <figcaption class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+      <span class="size-2 rounded-full bg-[#d16a55]"></span>
+      <span class="size-2 rounded-full bg-[#c8a45e]"></span>
+      <span class="size-2 rounded-full bg-[#68a985]"></span>
+      <span class="ml-2 font-mono text-[0.625rem] tracking-[0.06em] text-white/40">{title}</span>
     </figcaption>
   )}
-  <div class="codeblock overflow-x-auto py-3 text-[0.8125rem] leading-relaxed">
+  <div class="codeblock overflow-x-auto py-3.5 text-[0.75rem] leading-relaxed sm:text-[0.8125rem]">
     <Fragment set:html={html} />
   </div>
 </figure>

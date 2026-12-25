@@ -1,21 +1,36 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 interface Props {
   value: string;
 }
 
 const { value } = Astro.props;
+const isYes = value === 'yes';
+const isNo = value === 'no';
+const isPartial = value.startsWith('partial');
+const note = value.replace('partial', '');
 ---
 
-{value === 'yes' ? (
-  <Icon name="ph:check-bold" class="size-4 text-accent-500" aria-label="支持" />
-) : value === 'no' ? (
-  <Icon name="ph:x-bold" class="size-4 text-zinc-300 dark:text-zinc-600" aria-label="不支持" />
-) : (
-  <span
-    class={`font-mono text-[0.6875rem] ${value.startsWith('partial') ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500 dark:text-zinc-400'}`}
-  >
-    {value}
-  </span>
-)}
+<span class="inline-flex items-center justify-center gap-1.5">
+  {isYes && (
+    <>
+      <span class="grid size-5 place-items-center border border-[#7bd6b3]/40 bg-[#7bd6b3]/10 font-mono text-[0.625rem] text-[#a5e9cf]" aria-hidden="true">✓</span>
+      <span class="sr-only">支持</span>
+    </>
+  )}
+  {isNo && (
+    <>
+      <span class="font-mono text-sm text-white/25" aria-hidden="true">—</span>
+      <span class="sr-only">不支持</span>
+    </>
+  )}
+  {isPartial && (
+    <>
+      <span class="font-mono text-sm text-[#c8a45e]" aria-hidden="true">◐</span>
+      <span class="font-mono text-[0.5625rem] text-white/45">{note}</span>
+      <span class="sr-only">部分支持</span>
+    </>
+  )}
+  {!isYes && !isNo && !isPartial && (
+    <span class="text-center font-mono text-[0.625rem] leading-4 text-white/55">{value}</span>
+  )}
+</span>

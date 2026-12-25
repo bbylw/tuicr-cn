@@ -1,30 +1,43 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/noto-sans-sc";
+@import "@fontsource-variable/noto-serif-sc";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Geist Variable", "Noto Sans SC Variable", ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC Variable", "Songti SC", "STSong", "SimSun", serif;
+  --font-display: "Instrument Serif", "Noto Serif SC Variable", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", "Noto Sans SC Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --color-ink-950: #0a0a0c;
-  --color-ink-900: #101013;
-  --color-ink-850: #141418;
-  --color-ink-800: #1c1c22;
-  --color-ink-700: #2a2a32;
+  --color-canvas: #f3eee4;
+  --color-canvas-2: #ebe4d7;
+  --color-canvas-3: #e1d8c8;
+  --color-fg: #121713;
+  --color-fg-soft: #4d4a42;
+  --color-muted: #6b665a;
+  --color-line: rgba(18, 23, 19, 0.14);
+  --color-line-strong: rgba(18, 23, 19, 0.28);
+  --color-surface: rgba(255, 252, 245, 0.6);
+  --color-surface-solid: #faf6ed;
 
-  --color-paper-50: #fafaf9;
-  --color-paper-100: #f4f4f2;
-  --color-paper-200: #e7e7e3;
+  --color-accent: #1f7a5c;
+  --color-accent-strong: #145f47;
+  --color-accent-soft: #d8e9df;
+  --color-danger: #a34d3c;
+  --color-warn: #9b691f;
 
-  --color-accent-300: #6ee7b7;
-  --color-accent-400: #34d399;
-  --color-accent-500: #10b981;
-  --color-accent-600: #059669;
+  --color-ink-950: #0b0f0d;
+  --color-ink-900: #101611;
+  --color-ink-850: #141c16;
+  --color-ink-800: #1a241d;
+  --color-ink-700: #28362c;
 
-  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee: marquee 48s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -32,162 +45,273 @@
   }
 }
 
+.dark {
+  --color-canvas: #0b0f0d;
+  --color-canvas-2: #101611;
+  --color-canvas-3: #161e18;
+  --color-fg: #f1ebdf;
+  --color-fg-soft: #c2c8c0;
+  --color-muted: #98a198;
+  --color-line: rgba(241, 235, 223, 0.13);
+  --color-line-strong: rgba(241, 235, 223, 0.26);
+  --color-surface: rgba(255, 255, 255, 0.035);
+  --color-surface-solid: #101611;
+
+  --color-accent: #7bd6b3;
+  --color-accent-strong: #a5e9cf;
+  --color-accent-soft: rgba(123, 214, 179, 0.12);
+  --color-danger: #dc9b87;
+  --color-warn: #e0bd7f;
+
+  --color-ink-950: #080b09;
+  --color-ink-900: #0d120f;
+  --color-ink-850: #121914;
+  --color-ink-800: #18221b;
+  --color-ink-700: #25332a;
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
-/* Anchor offset for the fixed sticky nav. Must live here (unscoped): a
-   <style> block in Layout.astro gets Astro-scoped to the layout's own
-   template and never matches <section> elements coming from page slots. */
-section[id] {
-  scroll-margin-top: 5rem;
-}
-
-html:not(.dark) .shiki span {
-  color: var(--shiki-light);
-}
-html.dark .shiki span {
-  color: var(--shiki-dark);
-}
-
-/* Scroll reveal (IntersectionObserver adds .is-visible).
-   Implemented as an animation rather than a transition so it does not
-   clobber the `transition-*` utilities that drive card hover feedback
-   (an unlayered `transition` shorthand would otherwise win over them). */
-[data-reveal] {
-  opacity: 0;
-}
-[data-reveal].is-visible {
-  opacity: 1;
-  animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
-}
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Marquee */
-.marquee-track {
-  animation: var(--animate-marquee);
-  will-change: transform;
-}
-
-/* Custom scrollbar for table overflow */
-.scroll-x::-webkit-scrollbar {
-  height: 8px;
-}
-.scroll-x::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, currentColor 20%, transparent);
-  border-radius: 999px;
-}
-
-/* Page scrollbar (webkit) */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.32);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.5);
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.28);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.45);
-}
-html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(113, 113, 122, 0.4) transparent;
-}
-.dark {
-  scrollbar-color: rgba(161, 161, 170, 0.3) transparent;
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-accent-500) 35%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
 }
 
-/* Visible keyboard focus everywhere */
-:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--color-accent-500) 75%, transparent);
-  outline-offset: 2px;
+/* Shared page measure. Every section uses the same left and right edge. */
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Section heading accent bar */
-.h2-bar {
-  display: inline-block;
-  width: 0.25rem;
-  height: 1.05em;
-  margin-right: 0.7rem;
-  border-radius: 999px;
-  background: var(--color-accent-500);
-  vertical-align: -0.13em;
+.section {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  border-top: 1px solid var(--color-line);
 }
 
-/* Nav link underline + active state (scroll spy toggles .nav-active) */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.index-code {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.serif-en {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  background: #0b0f0d;
+  color: #f1ebdf;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, rgba(241, 235, 223, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 235, 223, 0.035) 1px, transparent 1px);
+  background-size: 25% 100%, 100% 25%;
+  mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46% 58% at 74% 36%, rgba(99, 199, 164, 0.18), transparent 70%),
+    radial-gradient(38% 40% at 18% 12%, rgba(241, 235, 223, 0.06), transparent 70%);
+}
+
+.hero-anim {
+  opacity: 0;
+  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-canvas);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-strong);
+}
+
+.btn-ghost {
+  border-color: var(--color-line-strong);
+  color: var(--color-fg);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-on-dark {
+  border-color: rgba(241, 235, 223, 0.26);
+  color: #f1ebdf;
+}
+
+.btn-on-dark:hover {
+  border-color: #7bd6b3;
+  color: #a5e9cf;
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--color-accent-strong);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  padding: 0.15rem 0.42rem;
+  border: 1px solid var(--color-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--color-surface-solid);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dark .kbd {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* A section that keeps the ink stage in both themes. */
+.theme-ink {
+  --color-fg: #f1ebdf;
+  --color-fg-soft: #c2c8c0;
+  --color-muted: #98a198;
+  --color-line: rgba(241, 235, 223, 0.13);
+  --color-line-strong: rgba(241, 235, 223, 0.26);
+  --color-accent: #7bd6b3;
+  --color-accent-strong: #a5e9cf;
+  --color-accent-soft: rgba(123, 214, 179, 0.12);
+  --color-surface: rgba(255, 255, 255, 0.035);
+  --color-surface-solid: #101611;
+  background: #0b0f0d;
+  color: #f1ebdf;
+}
+
+/* Nav: an ink masthead that stays dark in both themes. */
+.site-header {
+  background: rgba(11, 15, 13, 0.97);
+  border-bottom: 1px solid rgba(241, 235, 223, 0.12);
+  color: #f1ebdf;
+  backdrop-filter: blur(14px) saturate(120%);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: #0b0f0d;
+  box-shadow: 0 18px 42px -30px rgba(0, 0, 0, 0.8);
+}
+
 .nav-link {
   position: relative;
+  color: rgba(241, 235, 223, 0.62);
   transition: color 0.25s ease;
 }
+
 .nav-link::after {
   content: "";
   position: absolute;
   inset-inline: 0.75rem;
-  bottom: 0.125rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--color-accent-500);
+  bottom: 0.18rem;
+  height: 1px;
+  background: #7bd6b3;
   transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.nav-link:hover,
 .nav-link.nav-active {
-  color: var(--color-zinc-900);
+  color: #f1ebdf;
 }
+
 .nav-link.nav-active::after {
   transform: scaleX(1);
 }
-.dark .nav-link.nav-active {
-  color: var(--color-zinc-50);
-}
 
-/* Header shadow once scrolled past the top */
-.site-header {
-  transition: box-shadow 0.25s ease;
-}
-.site-header.is-scrolled {
-  box-shadow:
-    0 1px 2px rgba(9, 9, 11, 0.05),
-    0 12px 32px -16px rgba(9, 9, 11, 0.18);
-}
-.dark .site-header.is-scrolled {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 12px 32px -16px rgba(0, 0, 0, 0.6);
-}
-
-/* Marquee: pause on hover */
-.marquee-band:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Mobile menu: animated open/close via grid-template-rows 0fr -> 1fr,
-   so the panel eases to its natural height without a fixed max-height. */
 #mobile-menu {
   display: grid;
   grid-template-rows: 0fr;
@@ -198,6 +322,7 @@ html {
     opacity 0.25s ease,
     visibility 0s linear 0.3s;
 }
+
 #mobile-menu.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
@@ -206,27 +331,172 @@ html {
     grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.25s ease;
 }
-/* The direct grid child must carry no vertical padding of its own:
-   padding is not removed by `min-height: 0`, so it would keep the
-   collapsed 0fr track (and the fixed header) taller than its content. */
+
 #mobile-menu > div {
   min-height: 0;
   overflow: hidden;
 }
-/* Unlayered `display: grid` above would otherwise beat `lg:hidden`,
-   so restore the desktop hiding explicitly. */
+
 @media (min-width: 64rem) {
   #mobile-menu {
     display: none;
   }
 }
 
-/* Comparison table: pinned first column casts a soft edge shadow */
-.cmp-sticky {
-  box-shadow: inset -14px 0 12px -12px rgba(9, 9, 11, 0.1);
+/* Desktop section index rail. */
+.section-rail {
+  position: fixed;
+  top: 50%;
+  right: 1.5rem;
+  z-index: 40;
+  display: none;
+  transform: translateY(-50%);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
-.dark .cmp-sticky {
-  box-shadow: inset -14px 0 12px -12px rgba(0, 0, 0, 0.55);
+
+.section-rail.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (min-width: 1536px) {
+  .section-rail {
+    display: block;
+  }
+}
+
+.section-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  padding: 0.3rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.section-rail a::after {
+  content: "";
+  width: 1.1rem;
+  height: 1px;
+  background: var(--color-line-strong);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.section-rail a:hover,
+.section-rail a.is-active {
+  color: var(--color-accent);
+}
+
+.section-rail a.is-active::after {
+  width: 2rem;
+  background: var(--color-accent);
+}
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  animation: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Marquee */
+.marquee-track {
+  animation: var(--animate-marquee);
+  will-change: transform;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Code blocks */
+.codeblock pre.shiki {
+  background-color: transparent;
+  color: var(--shiki-dark);
+  min-width: max-content;
+  margin: 0;
+  padding: 0 1.15rem;
+}
+
+.codeblock pre.shiki span {
+  color: var(--shiki-dark);
+}
+
+.codeblock-wrap pre.shiki {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .codeblock {
+    overflow-x: hidden;
+  }
+  .codeblock pre.shiki {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Comparison table */
+.cmp-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.cmp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(241, 235, 223, 0.22);
+  border-radius: 999px;
+}
+.cmp-sticky {
+  box-shadow: inset -22px 0 26px -26px rgba(0, 0, 0, 0.8);
+}
+
+/* Page scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(116, 111, 99, 0.38);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 111, 99, 0.58);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(152, 161, 152, 0.34);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(152, 161, 152, 0.52);
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(116, 111, 99, 0.42) transparent;
+}
+.dark {
+  scrollbar-color: rgba(152, 161, 152, 0.34) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 78%, transparent);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -247,6 +517,13 @@ html {
   }
   #mobile-menu,
   #mobile-menu.is-open {
+    transition: none;
+  }
+  .hero-anim {
+    opacity: 1;
+    animation: none;
+  }
+  .btn {
     transition: none;
   }
 }

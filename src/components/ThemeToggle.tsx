@@ -42,7 +42,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
       aria-pressed={theme === 'dark'}
-      className="grid size-9 place-items-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+      className="grid size-9 place-items-center text-white/55 transition-[background-color,color,scale] hover:bg-white/[0.06] hover:text-[#f1ebdf] active:scale-95"
     >
       {theme === 'dark' ? <Sun weight="bold" size={18} /> : <Moon weight="bold" size={18} />}
     </button>

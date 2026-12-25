@@ -1,72 +1,91 @@
 ---
-import CodeBlock from './CodeBlock.astro';
 import { Icon } from 'astro-icon/components';
+import CodeBlock from './CodeBlock.astro';
+import SectionHead from './SectionHead.astro';
 
-const platforms = [
+const destinations = [
   {
     slug: 'github',
     name: 'GitHub',
-    offers: 'Comment、Approve、Request changes 或 Draft。Draft 会留下待处理评审；行内评论落到对应行，评审层级的评论成为总结。',
-    auth: '需要 gh 已对项目完成认证（gh auth login）',
+    tag: 'GH',
+    offers: 'Comment、Approve、Request changes 或 Draft。Draft 留下待处理评审；行内评论落到对应行，评审层级的评论成为总结。',
+    auth: '需要 gh 已认证（gh auth login）',
   },
   {
     slug: 'gitlab',
     name: 'GitLab',
+    tag: 'GL',
     offers: 'Comment、Approve、Request changes 或 Draft。Draft 发布草稿笔记；Request changes 需要你被指派为 reviewer。',
     auth: '需要 glab 已认证所在主机',
   },
   {
     slug: 'gitea',
     name: 'Gitea / Forgejo',
-    offers: 'Comment、Approve、Request changes 或 Draft。Draft 留下待处理评审；多行区间会折叠到其最后一行。',
+    tag: 'GT',
+    offers: 'Comment、Approve、Request changes 或 Draft。多行区间会折叠到其最后一行。',
     auth: '需要 tea 并登录该实例（tea logins add）',
   },
   {
     slug: 'bitbucket',
     name: 'Bitbucket Cloud',
-    offers: 'Comment、Approve 或 Draft。行内评论作为 PR 行内评论发布（含多行区间）；Draft 发布待处理评论。',
+    tag: 'BB',
+    offers: 'Comment、Approve 或 Draft。行内评论作为 PR 行内评论发布，含多行区间。',
     auth: '需要 bkt 已认证 bitbucket.org；不支持 Request changes 与 Data Center',
   },
   {
     slug: 'azuredevops',
     name: 'Azure DevOps',
-    offers: 'Comment、Approve、Request changes 或 Draft。Approve / Request changes 同时投出 reviewer 票；没有草稿，Draft 与 Comment 相同。',
+    tag: 'AZ',
+    offers: 'Comment、Approve、Request changes 或 Draft。Approve / Request changes 同时投出 reviewer 票。',
     auth: 'AZURE_DEVOPS_EXT_PAT，回退到 az login；需要本地克隆',
   },
   {
     slug: 'gerrit',
     name: 'Gerrit',
-    offers: 'Comment、Approve、Request changes 或 Draft。Approve 投出 Code-Review +2，Request changes 投出 -1；Draft 保留为 Gerrit 草稿评论。',
-    auth: 'GERRIT_USERNAME / GERRIT_PASSWORD 中的 Gerrit HTTP 密码；需要本地克隆',
+    tag: 'GR',
+    offers: 'Comment、Approve、Request changes 或 Draft。Approve 投出 Code-Review +2，Request changes 投出 −1。',
+    auth: 'GERRIT_USERNAME / GERRIT_PASSWORD；需要本地克隆',
   },
 ];
 
-const assistantCard = {
-  name: '编程助手',
-  offers: 'y 或 :clip 会把一份带编号的 markdown 复制到剪贴板，包含会话标题、评审范围和文件 / 行锚点，可直接粘贴回 Claude、Codex、Cursor 等任意编码代理。',
-  auth: '无需认证',
-};
-
-const stdoutCard = {
-  name: 'stdout 管道',
-  offers: '使用 --stdout 把同一份 markdown 输出到另一个进程，便于脚本与自动化流程消费；--stdin 则让 tuicr 读取管道传入的 unified diff。',
-  auth: '无需认证',
-};
+const extra = [
+  {
+    name: '编程助手',
+    tag: 'AGENT',
+    offers: '按 y 或 :clip 复制带编号的 markdown，包含会话标题、评审范围和文件 / 行锚点，可直接粘贴回 Claude、Codex、Cursor 等代理。',
+    auth: '无需认证',
+    highlight: true,
+  },
+  {
+    name: 'stdout 管道',
+    tag: 'PIPE',
+    offers: '用 --stdout 把同一份 markdown 输出到另一个进程；--stdin 让 tuicr 读取管道传入的 unified diff。',
+    auth: '无需认证',
+    highlight: true,
+  },
+];
 ---
 
-<section id="export" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-  <div class="max-w-2xl" data-reveal>
-    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>导出你的评审</h2>
-    <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-      审查完毕，把评论发送到工作继续进行的地方。在 tuicr 内部按 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:submit</code> 推送到对应平台，按 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">y</code> 复制给代理，或用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">--stdout</code> 接入脚本。
-    </p>
-  </div>
+<section id="export" class="section bg-canvas">
+  <div class="shell">
+    <SectionHead
+      index="05"
+      kicker="DISPATCH"
+      title="评论有去处。"
+      en="send it where work continues."
+      intro="审查完毕，把评论发送到工作继续进行的地方：按 :submit 推送到 forge，按 y 复制给代理，或用 --stdout 接入脚本。"
+    />
 
-  <div class="mt-12 grid gap-4 lg:grid-cols-2" data-reveal>
-    <div class="min-w-0">
-      <p class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">剪贴板导出（:clip）</p>
-      <CodeBlock
-        code={`## Session: acme/app@feature-login/commits/1a2b3c4..9f8e7d6
+    <div class="mt-14 grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+      <div class="min-w-0" data-reveal>
+        <div class="lg:sticky lg:top-28">
+          <div class="flex items-baseline justify-between border-t border-line-strong pt-3">
+            <h3 class="font-serif text-xl text-fg">评审包</h3>
+            <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-muted">REVIEW PACKET / #125</span>
+          </div>
+
+          <CodeBlock
+            code={`## Session: acme/app@feature-login/commits/1a2b3c4..9f8e7d6
 
 I reviewed your code and have the following comments. Please address them.
 
@@ -75,69 +94,75 @@ I reviewed your code and have the following comments. Please address them.
 1. \`src/auth.rs\` - Consider adding unit tests
 2. \`src/auth.rs:42\` - Magic number should be a named constant
 3. \`src/auth.rs:50-55\` - This block could be refactored`}
-        lang="markdown"
-      />
-      <p class="mt-3 text-[0.8125rem] text-zinc-500 dark:text-zinc-400">粘贴回任意编码代理（Claude、Codex、Cursor 等）。</p>
-    </div>
-    <div class="min-w-0">
-      <p class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">stdout 管道（--stdout）</p>
-      <CodeBlock
-        code={`tuicr --stdout > review.md
-tuicr --stdout | pbcopy
-git diff | tuicr --stdin`}
-        lang="bash"
-      />
-      <p class="mt-3 text-[0.8125rem] text-zinc-500 dark:text-zinc-400">把评审结果管道输出到任意进程，或读取其他工具生成的 diff。</p>
-    </div>
-  </div>
+            lang="markdown"
+            title="review.md"
+            wrap
+            class="mt-4"
+          />
 
-  <p class="mt-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400" data-reveal>
-    PR 模式下，<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:ready</code> 把草稿标记为可审查，<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:draft</code> 转回草稿；Gerrit 中分别对应清除和标记进行中（work in progress）状态。
-  </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border border-line bg-surface px-4 py-3">
+            <div class="flex flex-wrap gap-2">
+              <span class="kbd">y</span>
+              <span class="kbd">:clip</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="kbd">--stdout</span>
+              <span class="kbd">--stdin</span>
+            </div>
+          </div>
 
-  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {platforms.map((p, i) => (
-      <article
-        class="flex flex-col rounded-xl border border-zinc-950/[0.07] bg-white/60 p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-[0_18px_44px_-20px_rgba(9,9,11,0.16)] dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-accent-500/40 dark:hover:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.7)]"
-        data-reveal
-        style={`--reveal-delay: ${(i % 4) * 60}ms`}
-      >
-        <div class="flex items-center gap-3">
-          <Icon name={`simple-icons:${p.slug}`} class="size-6" />
-          <h3 class="text-base font-semibold tracking-tight">{p.name}</h3>
+          <p class="mt-4 text-[0.8125rem] leading-6 text-fg-soft">
+            粘贴回任意编码代理，或把同一份 markdown 管道给脚本。PR 模式下，
+            <code class="font-mono text-fg">:ready</code> 把草稿标记为可审查，
+            <code class="font-mono text-fg">:draft</code> 转回草稿。
+          </p>
         </div>
-        <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{p.offers}</p>
-        <p class="mt-4 border-t border-zinc-950/[0.06] pt-3 font-mono text-[0.6875rem] leading-relaxed text-zinc-400 dark:border-white/[0.06] dark:text-zinc-500">
-          {p.auth}
+      </div>
+
+      <div class="min-w-0" data-reveal style="--reveal-delay: 100ms">
+        <div class="flex items-baseline justify-between border-t border-line-strong pt-3">
+          <h3 class="font-serif text-xl text-fg">投递目标</h3>
+          <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-muted">08 DESTINATIONS</span>
+        </div>
+
+        <div class="mt-2">
+          {destinations.map((destination, index) => (
+            <article class="group grid gap-3 border-b border-line py-4 sm:grid-cols-[2rem_1.6rem_minmax(0,1fr)]">
+              <span class="pt-0.5 font-mono text-[0.5625rem] text-muted">0{index + 1}</span>
+              <Icon name={`simple-icons:${destination.slug}`} title={destination.name} class="mt-0.5 size-[1.1rem] text-fg-soft transition-colors group-hover:text-accent" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="text-sm font-semibold text-fg">{destination.name}</h4>
+                  <span class="font-mono text-[0.5rem] tracking-[0.14em] text-muted">{destination.tag}</span>
+                </div>
+                <p class="mt-1 text-[0.8125rem] leading-6 text-fg-soft">{destination.offers}</p>
+                <p class="mt-1 font-mono text-[0.5625rem] leading-5 text-muted">{destination.auth}</p>
+              </div>
+            </article>
+          ))}
+
+          {extra.map((item, index) => (
+            <article class="group grid gap-3 border-b border-line py-4 sm:grid-cols-[2rem_1.6rem_minmax(0,1fr)]">
+              <span class="pt-0.5 font-mono text-[0.5625rem] text-accent">0{destinations.length + index + 1}</span>
+              <span class="mt-0.5 grid size-[1.1rem] place-items-center border border-accent/30 font-mono text-[0.5rem] text-accent">
+                {item.tag.slice(0, 1)}
+              </span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="text-sm font-semibold text-fg">{item.name}</h4>
+                  <span class="font-mono text-[0.5rem] tracking-[0.14em] text-accent">{item.tag}</span>
+                </div>
+                <p class="mt-1 text-[0.8125rem] leading-6 text-fg-soft">{item.offers}</p>
+                <p class="mt-1 font-mono text-[0.5625rem] leading-5 text-muted">{item.auth}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="mt-4 text-[0.8125rem] leading-6 text-muted">
+          关于让助手在 cmux、Rex、tmux、Zellij 或 Herdr 的分屏中打开 tuicr 的代理驱动工作流，见 <a class="link" href="https://github.com/agavra/tuicr/blob/main/skills/tuicr/SKILL.md" target="_blank" rel="noopener noreferrer">skills/tuicr/SKILL.md</a>。
         </p>
-      </article>
-    ))}
-
-    <article class="flex flex-col rounded-xl border border-accent-500/30 bg-accent-500/[0.05] p-5" data-reveal style="--reveal-delay: 0ms">
-      <div class="flex items-center gap-3">
-        <span class="grid size-6 place-items-center rounded-md bg-accent-500/15 text-accent-600 dark:text-accent-400">
-          <svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3-6.2-4.6-6.2 4.6 2.4-7.3L2 9.2h7.6L12 2z"/></svg>
-        </span>
-        <h3 class="text-base font-semibold tracking-tight">{assistantCard.name}</h3>
       </div>
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{assistantCard.offers}</p>
-      <p class="mt-4 border-t border-accent-500/20 pt-3 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">{assistantCard.auth}</p>
-    </article>
-
-    <article class="flex flex-col rounded-xl border border-accent-500/30 bg-accent-500/[0.05] p-5" data-reveal style="--reveal-delay: 60ms">
-      <div class="flex items-center gap-3">
-        <span class="grid size-6 place-items-center rounded-md bg-accent-500/15 text-accent-600 dark:text-accent-400">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M4 17V7"/><path d="M8 17V5"/><path d="M12 17v-6"/><path d="M16 17V9"/><path d="M20 17V7"/></svg>
-        </span>
-        <h3 class="text-base font-semibold tracking-tight">{stdoutCard.name}</h3>
-      </div>
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{stdoutCard.offers}</p>
-      <p class="mt-4 border-t border-accent-500/20 pt-3 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">{stdoutCard.auth}</p>
-    </article>
+    </div>
   </div>
-
-  <p class="mt-6 text-sm text-zinc-500 dark:text-zinc-400" data-reveal>
-    关于让你的助手在 cmux、Rex、tmux、Zellij 或 Herdr 的分屏中打开 tuicr 的代理驱动工作流，见
-    <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/skills/tuicr/SKILL.md" target="_blank" rel="noopener noreferrer">skills/tuicr/SKILL.md</a>。
-  </p>
 </section>

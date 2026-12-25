@@ -1,32 +1,42 @@
 ---
 import { Icon } from 'astro-icon/components';
 
-const links = [
+const primaryLinks = [
   { href: '#features', label: '功能' },
   { href: '#install', label: '安装' },
-  { href: '#quickstart', label: '快速开始' },
+  { href: '#quickstart', label: '上手' },
   { href: '#compare', label: '对比' },
-  { href: '#export', label: '导出' },
-  { href: '#config', label: '配置' },
-  { href: '#keybindings', label: '键绑定' },
+  { href: '#integrators', label: '集成' },
+];
+
+const allLinks = [
+  { href: '#features', label: '功能', n: '01' },
+  { href: '#install', label: '安装', n: '02' },
+  { href: '#quickstart', label: '上手', n: '03' },
+  { href: '#compare', label: '对比', n: '04' },
+  { href: '#export', label: '导出', n: '05' },
+  { href: '#integrators', label: '集成', n: '06' },
+  { href: '#config', label: '配置', n: '07' },
+  { href: '#keybindings', label: '键位', n: '08' },
 ];
 ---
 
-<header class="site-header fixed inset-x-0 top-0 z-50 border-b border-zinc-950/[0.06] bg-paper-50/80 backdrop-blur-md dark:border-white/[0.06] dark:bg-ink-950/80">
-  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="主导航">
-    <a href="#top" class="flex items-center gap-2.5">
-      <span class="grid size-8 place-items-center rounded-lg bg-ink-950 dark:bg-accent-400">
-        <Icon name="ph:terminal-bold" class="size-4.5 text-accent-400 dark:text-ink-950" />
+<header class="site-header fixed inset-x-0 top-0 z-50">
+  <nav class="shell flex h-[4.25rem] items-center justify-between gap-4" aria-label="主导航">
+    <a href="#top" class="group flex items-center gap-3" aria-label="tuicr 首页">
+      <span class="grid size-8 place-items-center border border-white/15 bg-white/[0.04] transition-colors group-hover:border-[#7bd6b3]/60">
+        <Icon name="ph:terminal-bold" class="size-4 text-[#8ad9ba]" />
       </span>
-      <span class="font-mono text-lg font-semibold tracking-tight">tuicr</span>
+      <span class="font-mono text-[1.05rem] font-semibold tracking-tight text-[#f1ebdf]">tuicr</span>
+      <span class="hidden border border-white/12 px-2 py-1 font-mono text-[0.625rem] tracking-[0.08em] text-white/45 sm:inline-flex">v0.31.0</span>
     </a>
 
-    <ul class="hidden items-center gap-1 lg:flex">
-      {links.map((l) => (
+    <ul class="hidden items-center gap-0.5 lg:flex">
+      {primaryLinks.map((l) => (
         <li>
           <a
             href={l.href}
-            class="nav-link rounded-md px-3 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+            class="nav-link px-3.5 py-2 text-[0.8125rem]"
           >
             {l.label}
           </a>
@@ -34,15 +44,15 @@ const links = [
       ))}
     </ul>
 
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1">
       <a
         href="https://github.com/agavra/tuicr"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub"
-        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-[background-color,color,scale] hover:bg-zinc-900/[0.04] hover:text-zinc-900 active:scale-95 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+        class="grid size-9 place-items-center text-white/55 transition-[background-color,color,scale] hover:bg-white/[0.06] hover:text-[#f1ebdf] active:scale-95"
       >
-        <Icon name="simple-icons:github" class="size-5" />
+        <Icon name="simple-icons:github" class="size-[1.1rem]" />
       </a>
       <slot />
       <button
@@ -50,7 +60,7 @@ const links = [
         type="button"
         aria-label="打开菜单"
         aria-expanded="false"
-        class="grid size-9 place-items-center rounded-md text-zinc-600 transition-[background-color,color,scale] hover:bg-zinc-900/[0.04] hover:text-zinc-900 active:scale-95 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50 lg:hidden"
+        class="grid size-9 place-items-center text-white/60 transition-[background-color,color,scale] hover:bg-white/[0.06] hover:text-[#f1ebdf] active:scale-95 lg:hidden"
       >
         <Icon name="ph:list-bold" class="size-5" id="menu-icon-open" />
         <Icon name="ph:x-bold" class="hidden size-5" id="menu-icon-close" />
@@ -58,21 +68,25 @@ const links = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="bg-paper-50/95 backdrop-blur-md dark:bg-ink-950/95 lg:hidden">
+  <div id="mobile-menu" class="border-t border-white/10 bg-[#0b0f0d]/97 lg:hidden">
     <div>
-      <div class="px-4 py-3">
-        <ul class="space-y-0.5">
-          {links.map((l) => (
-            <li>
+      <div class="shell py-4">
+        <ul class="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2">
+          {allLinks.map((l) => (
+            <li class="bg-[#0b0f0d]">
               <a
                 href={l.href}
-                class="block rounded-md px-3 py-2.5 text-sm text-zinc-700 transition-colors hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.05] dark:hover:text-zinc-50"
+                class="flex items-baseline justify-between gap-4 px-3 py-3.5 text-sm text-white/75 transition-colors hover:bg-white/[0.04] hover:text-[#f1ebdf]"
               >
-                {l.label}
+                <span>{l.label}</span>
+                <span class="font-mono text-[0.625rem] text-white/35">{l.n}</span>
               </a>
             </li>
           ))}
         </ul>
+        <p class="mt-4 font-mono text-[0.625rem] tracking-[0.12em] text-white/35">
+          6 FORGES · 3 VCS · 24 THEMES · 1 BINARY
+        </p>
       </div>
     </div>
   </div>
@@ -106,13 +120,11 @@ const links = [
       if (window.innerWidth >= 1024) setMenu(false);
     });
 
-    // Header shadow once scrolled past the top
     const onScroll = () =>
       header?.classList.toggle('is-scrolled', window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Scroll spy for desktop nav links
     const links = Array.from(document.querySelectorAll('.nav-link'));
     const byId = new Map(
       links
@@ -135,5 +147,16 @@ const links = [
       );
       sections.forEach((s) => spy.observe(s));
     }
+
+    const clearActive = () =>
+      links.forEach((l) => l.classList.remove('nav-active'));
+    const onSpyScroll = () => {
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 80) {
+        clearActive();
+      }
+    };
+    onSpyScroll();
+    window.addEventListener('scroll', onSpyScroll, { passive: true });
   });
 </script>

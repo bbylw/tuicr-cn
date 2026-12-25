@@ -1,10 +1,11 @@
 ---
-import { Icon } from 'astro-icon/components';
-import CodeBlock from './CodeBlock.astro';
+import SectionHead from './SectionHead.astro';
+import CommandList from './CommandList.tsx';
 
 const clusters = [
   {
     title: '发起审查',
+    en: 'START',
     items: [
       { cmd: 'tuicr', desc: '打开目标选择器，从提交、PR 或已保存会话开始' },
       { cmd: 'tuicr -w', desc: '审查未提交的改动（跳过选择器）' },
@@ -15,6 +16,7 @@ const clusters = [
   },
   {
     title: '远程评审',
+    en: 'REMOTE',
     items: [
       { cmd: 'tuicr pr', desc: '当前分支对应的 PR' },
       { cmd: 'tuicr pr 125', desc: '任意受支持 forge 上的 PR/MR/change；tuicr mr 是别名' },
@@ -25,6 +27,7 @@ const clusters = [
   },
   {
     title: '导出与会话',
+    en: 'EXPORT',
     items: [
       { cmd: 'tuicr --stdout', desc: '把评审 markdown 打印到 stdout' },
       { cmd: 'tuicr --stdin', desc: '从 stdin 读取 unified diff，可作 git pager.diff' },
@@ -37,56 +40,46 @@ const clusters = [
 ];
 
 const workflow = [
-  { icon: 'ph:arrows-down-up-bold', key: 'j / k', action: '在连续 diff 中导航' },
-  { icon: 'ph:chat-circle-bold', key: 'c', action: '添加评论；先按 v 选区间，s 写代码建议' },
-  { icon: 'ph:copy-bold', key: 'y', action: '复制评审给编码代理' },
-  { icon: 'ph:paper-plane-tilt-bold', key: ':submit', action: '推送到 PR 的 forge' },
+  { key: 'j / k', action: '在连续 diff 中导航', note: 'NAVIGATE' },
+  { key: 'c', action: '添加评论；v 选区间，s 写代码建议', note: 'COMMENT' },
+  { key: 'y', action: '复制评审给编码代理', note: 'COPY' },
+  { key: ':submit', action: '推送到 PR 的 forge', note: 'DISPATCH' },
 ];
 ---
 
-<section id="quickstart" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-  <div class="max-w-2xl" data-reveal>
-    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>60 秒上手</h2>
-    <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-      所有标志位、环境变量和退出码见 <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md</a>。
-    </p>
-  </div>
+<section id="quickstart" class="section bg-canvas">
+  <div class="shell">
+    <SectionHead
+      index="03"
+      kicker="WORKFLOW"
+      title="60 秒上手。"
+      en="from diff to decision."
+      intro="所有标志位、环境变量和退出码见 docs/CLI.md。命令可以逐条点击复制。"
+    />
 
-  <div class="mt-12 grid gap-4 md:grid-cols-3" data-reveal>
-    {clusters.map((cluster) => (
-      <div class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-[0_18px_44px_-20px_rgba(9,9,11,0.16)] dark:border-white/[0.07] dark:bg-white/[0.02] dark:hover:border-accent-500/40 dark:hover:shadow-[0_18px_44px_-20px_rgba(0,0,0,0.7)]">
-        <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
-          {cluster.title}
-        </h3>
-        <ul class="divide-y divide-zinc-950/[0.05] dark:divide-white/[0.05]">
-          {cluster.items.map((item) => (
-            <li class="py-3 first:pt-0 last:pb-0">
-              <code class="block font-mono text-[0.8125rem] font-medium break-words text-zinc-900 dark:text-zinc-100">{item.cmd}</code>
-              <p class="mt-1 text-[0.8125rem] leading-snug text-zinc-500 dark:text-zinc-400">{item.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
-
-  <div class="mt-4 rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 dark:border-white/[0.07] dark:bg-white/[0.02]" data-reveal>
-    <h3 class="text-lg font-semibold tracking-tight">在 tuicr 内部</h3>
-    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {workflow.map((step) => (
-        <div class="flex items-start gap-3">
-          <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-500/10 text-accent-600 dark:text-accent-400">
-            <Icon name={step.icon} class="size-4.5" />
-          </span>
-          <div>
-            <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] font-medium text-zinc-900 dark:bg-white/[0.06] dark:text-zinc-100">{step.key}</code>
-            <p class="mt-1.5 text-[0.8125rem] leading-snug text-zinc-500 dark:text-zinc-400">{step.action}</p>
-          </div>
-        </div>
-      ))}
+    <div class="mt-12" data-reveal>
+      <CommandList clusters={clusters} client:visible />
     </div>
-    <p class="mt-5 border-t border-zinc-950/[0.06] pt-4 text-sm leading-relaxed text-zinc-600 dark:border-white/[0.06] dark:text-zinc-400">
-      重新打开同一目标时，评论和已审查标记都还在。审查过程中用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:summary</code> 汇总所有本地草稿评论，<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:ready</code> 和 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:draft</code> 切换 PR 的就绪状态。git、jj 和 Mercurial 会自动识别。
-    </p>
+
+    <div class="mt-14 overflow-hidden border border-white/10 bg-[#0b100d] text-[#f1ebdf]" data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3 font-mono text-[0.5625rem] tracking-[0.14em] text-white/35 sm:px-5">
+        <span>INSIDE TUICR / NORMAL MODE</span>
+        <span>?</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4">
+        {workflow.map((step, index) => (
+          <div class={`border-white/10 px-4 py-5 sm:px-5 ${index > 0 ? 'border-t sm:border-t-0' : ''} ${index % 2 === 1 ? 'sm:border-l' : ''} ${index > 1 ? 'lg:border-t-0' : ''} ${index > 0 ? 'lg:border-l' : ''}`}>
+            <div class="flex items-center justify-between">
+              <span class="kbd !border-white/20 !bg-white/[0.05] !text-[#bdebd7]">{step.key}</span>
+              <span class="font-mono text-[0.5rem] tracking-[0.14em] text-white/25">{step.note}</span>
+            </div>
+            <p class="mt-4 text-[0.8125rem] leading-6 text-white/60">{step.action}</p>
+          </div>
+        ))}
+      </div>
+      <div class="border-t border-white/10 px-4 py-3.5 font-mono text-[0.5625rem] leading-5 text-white/35 sm:px-5">
+        重新打开同一目标时，评论和已审查标记都还在。用 :summary 汇总本地草稿，:ready / :draft 切换 PR 状态；git、jj 和 Mercurial 会自动识别。
+      </div>
+    </div>
   </div>
 </section>

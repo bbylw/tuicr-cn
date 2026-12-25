@@ -1,8 +1,9 @@
 ---
 import CodeBlock from './CodeBlock.astro';
+import SectionHead from './SectionHead.astro';
 
 const sessionCommands = [
-  { cmd: 'tuicr review list', desc: '列出已保存的评审会话，正在 TUI 中打开的会话带 "active": true' },
+  { cmd: 'tuicr review list', desc: '列出已保存的评审会话，TUI 中打开的会话带 "active": true' },
   { cmd: 'tuicr review comments', desc: '读取某个会话的评论，默认输出 JSON' },
   { cmd: 'tuicr review add', desc: '添加评审、文件、行或区间评论' },
   { cmd: 'tuicr review delete', desc: '按评论 id 删除一条本地草稿' },
@@ -12,43 +13,53 @@ const sessionCommands = [
 ];
 ---
 
-<section id="integrators" class="border-y border-zinc-950/[0.06] bg-paper-100/60 py-20 dark:border-white/[0.06] dark:bg-ink-900/60 lg:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl" data-reveal>
-      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>为代理与脚本而建</h2>
-      <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-        不打开 TUI 也能读写评审会话，或直接基于持久化会话构建自己的工具。
-      </p>
-    </div>
+<section id="integrators" class="section border-y border-line bg-canvas-2">
+  <div class="shell">
+    <SectionHead
+      index="06"
+      kicker="INTEGRATIONS"
+      title="不打开 TUI，也能协作。"
+      en="sessions as an interface."
+      intro="不打开 TUI 也能读写评审会话，或直接基于持久化会话构建自己的工具。"
+    />
 
-    <div class="mt-12 grid gap-6 lg:grid-cols-2">
-      <div class="min-w-0 rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 dark:border-white/[0.07] dark:bg-white/[0.02]" data-reveal>
-        <h3 class="text-lg font-semibold tracking-tight">评审会话 CLI</h3>
-        <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">tuicr review</code>
-          在不打开 TUI 的情况下暴露已保存的会话：列出、读取、添加、删除评论，清理空会话，或删除整个会话。所有命令默认输出 JSON。完整文档见
-          <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/REVIEW_CLI.md" target="_blank" rel="noopener noreferrer">docs/REVIEW_CLI.md</a>。
+    <div class="mt-14 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
+      <div class="min-w-0" data-reveal>
+        <div class="flex items-baseline justify-between border-t border-line-strong pt-3">
+          <h3 class="font-serif text-xl text-fg">评审会话 CLI</h3>
+          <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-muted">JSON BY DEFAULT</span>
+        </div>
+
+        <p class="mt-4 max-w-[58ch] text-[0.8125rem] leading-6 text-fg-soft">
+          <code class="font-mono text-fg">tuicr review</code> 在不打开 TUI 的情况下暴露已保存的会话：列出、读取、添加、删除评论，清理空会话，或删除整个会话。完整文档见 <a class="link" href="https://github.com/agavra/tuicr/blob/main/docs/REVIEW_CLI.md" target="_blank" rel="noopener noreferrer">docs/REVIEW_CLI.md</a>。
         </p>
-        <ul class="mt-5 space-y-3">
-          {sessionCommands.map((c) => (
-            <li class="flex flex-col gap-1">
-              <code class="font-mono text-[0.8125rem] font-medium break-words text-zinc-900 dark:text-zinc-100">{c.cmd}</code>
-              <span class="text-[0.8125rem] text-zinc-500 dark:text-zinc-400">{c.desc}</span>
-            </li>
+
+        <dl class="mt-6 border-t border-line">
+          {sessionCommands.map((command) => (
+            <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] sm:gap-5">
+              <dt class="break-words font-mono text-[0.75rem] leading-5 text-fg">{command.cmd}</dt>
+              <dd class="text-[0.75rem] leading-5 text-muted">{command.desc}</dd>
+            </div>
           ))}
-        </ul>
-        <p class="mt-5 border-t border-zinc-950/[0.06] pt-4 text-sm leading-relaxed text-zinc-600 dark:border-white/[0.06] dark:text-zinc-400">
-          审查目标变为活跃状态时，TUI 会创建持久化的会话文件，协作工具可以立即添加评论；退出时会删除仍然空白的自动会话。在 TUI 内部，目标选择器的 <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Sessions</strong> 标签页列出当前工作区已保存的评审，用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:sessions</code> 打开，或用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">Tab</code> 切换，直接选中即可恢复。
+        </dl>
+
+        <p class="mt-4 text-[0.8125rem] leading-6 text-fg-soft">
+          审查目标变为活跃状态时，TUI 会创建持久化的会话文件，协作工具可以立即添加评论；退出时会删除仍然空白的自动会话。在 TUI 内部，目标选择器的
+          <strong class="font-semibold text-fg">Sessions</strong> 标签页列出当前工作区已保存的评审，用
+          <code class="font-mono text-fg">:sessions</code> 打开，或用 <code class="font-mono text-fg">Tab</code> 切换。
         </p>
       </div>
 
-      <div class="min-w-0" data-reveal style="--reveal-delay: 120ms">
-        <h3 class="text-lg font-semibold tracking-tight">库 API</h3>
-        <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          tuicr 暴露了一个 Rust 库 API。<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">ReviewStore</code>
-          可以列出某个工作区下的会话、加载会话，并使用与 TUI 相同的插入原语添加评审、文件、行或区间评论。文档见
-          <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/LIBRARY.md" target="_blank" rel="noopener noreferrer">docs/LIBRARY.md</a>。
+      <div class="min-w-0" data-reveal style="--reveal-delay: 100ms">
+        <div class="flex items-baseline justify-between border-t border-line-strong pt-3">
+          <h3 class="font-serif text-xl text-fg">库 API</h3>
+          <span class="font-mono text-[0.5625rem] tracking-[0.12em] text-muted">RUST / REVIEWSTORE</span>
+        </div>
+
+        <p class="mt-4 text-[0.8125rem] leading-6 text-fg-soft">
+          tuicr 暴露了一个 Rust 库 API。<code class="font-mono text-fg">ReviewStore</code> 可以列出某个工作区下的会话、加载会话，并使用与 TUI 相同的插入原语添加评审、文件、行或区间评论。文档见 <a class="link" href="https://github.com/agavra/tuicr/blob/main/docs/LIBRARY.md" target="_blank" rel="noopener noreferrer">docs/LIBRARY.md</a>。
         </p>
+
         <CodeBlock
           code={`use tuicr::{
     AddCommentRequest, CommentTarget, CommentType,
@@ -78,9 +89,14 @@ fn main() -> tuicr::Result<()> {
     Ok(())
 }`}
           lang="rust"
-          title="ReviewStore 示例"
+          title="ReviewStore / example.rs"
+          wrap
           class="mt-4"
         />
+
+        <p class="mt-3 font-mono text-[0.5625rem] leading-5 text-muted">
+          SESSION FILE / WORKSPACE SCOPED / COMMENT PRIMITIVES SHARED WITH THE TUI
+        </p>
       </div>
     </div>
   </div>
