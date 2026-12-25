@@ -17,16 +17,12 @@ const rows: Row[] = [
   { feature: '在 TUI 内写评论', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'no' },
   { feature: 'Vim 键绑定', tuicr: 'yes', hunk: 'no', lumen: 'partial¹', gh: 'no', gitdiff: 'no' },
   { feature: '推送行内评审到 GitHub', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'partial²', gitdiff: 'no' },
-  { feature: '推送行内评审到 GitLab', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
-  { feature: '推送行内评审到 Gitea', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
-  { feature: '推送行内评审到 Bitbucket', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
-  { feature: '推送行内评审到 Azure DevOps', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
-  { feature: '推送行内评审到 Gerrit', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
+  { feature: '推送行内评审到 GitLab、Gitea/Forgejo、Bitbucket、Azure DevOps、Gerrit', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
   { feature: '面向代理的 markdown 导出', tuicr: 'yes', hunk: '通过 CLI skill', lumen: 'no', gh: 'no', gitdiff: 'no' },
   { feature: 'git', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'yes' },
   { feature: 'jj', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'no', gitdiff: 'no' },
   { feature: 'Mercurial (hg)', tuicr: 'yes', hunk: 'no', lumen: 'no', gh: 'no', gitdiff: 'no' },
-  { feature: '单一静态二进制', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'yes', gitdiff: 'yes' },
+  { feature: '独立二进制，无需运行时', tuicr: 'yes', hunk: 'yes', lumen: 'yes', gh: 'yes', gitdiff: 'yes' },
 ];
 
 const headers = [
@@ -57,7 +53,7 @@ const headers = [
         <thead>
           <tr class="border-b border-zinc-950/[0.08] dark:border-white/[0.08]">
             {headers.map((h) => (
-              <th scope="col" class={`px-5 py-4 font-semibold ${h.key === 'tuicr' ? 'border-x border-accent-500/15 bg-accent-500/[0.07]' : ''} ${h.key === 'feature' ? 'cmp-sticky sticky left-0 z-10 w-[38%] border-r border-zinc-950/[0.08] bg-white dark:border-white/[0.08] dark:bg-ink-900' : ''}`}>
+              <th scope="col" class={`px-5 py-4 font-semibold ${h.key === 'tuicr' ? 'border-x border-accent-500/15 bg-accent-500/[0.07]' : ''} ${h.key === 'feature' ? 'cmp-sticky sticky left-0 z-10 w-[32%] border-r border-zinc-950/[0.08] bg-white dark:border-white/[0.08] dark:bg-ink-900 sm:w-[38%]' : ''}`}>
                 {h.href ? (
                   <a href={h.href} target="_blank" rel="noopener noreferrer" class="font-mono text-[0.8125rem] text-zinc-500 underline-offset-2 hover:underline dark:text-zinc-400">{h.label}</a>
                 ) : (

@@ -5,9 +5,10 @@ const groups = [
     items: [
       { keys: ['j', 'k'], desc: '下 / 上' },
       { keys: ['Ctrl-d', 'Ctrl-u'], desc: '半页下 / 半页上' },
-      { keys: ['g', 'G'], desc: '顶部 / 底部' },
+      { keys: ['g', 'G'], desc: '第一个 / 最后一个文件' },
       { keys: ['{', '}'], desc: '上一个 / 下一个文件' },
       { keys: ['[', ']'], desc: '上一个 / 下一个 hunk' },
+      { keys: ['<leader>p'], desc: '模糊查找并跳转文件（leader 默认 ;）' },
       { keys: ['m', 'M'], desc: '下一条 / 上一条评论' },
     ],
   },
@@ -24,9 +25,9 @@ const groups = [
     title: '评论与审查',
     items: [
       { keys: ['c', 'C'], desc: '添加行 / 文件评论' },
-      { keys: ['v', 'V'], desc: '可视模式（区间评论）' },
-      { keys: ['r'], desc: '切换文件已审查' },
-      { keys: ['R'], desc: '切换 hunk 已审查' },
+      { keys: ['v', 'V'], desc: '可视模式（区间评论）；选区里按 s 建议代码修改' },
+      { keys: ['r', 'R'], desc: '切换文件 / hunk 已审查' },
+      { keys: ['Space'], desc: '展开 / 折叠生成文件或当前文件' },
       { keys: ['e'], desc: '在 $EDITOR 中打开聚焦的文件（PR 审查时为 PR 的修订版）' },
       { keys: ['y'], desc: '复制评审到剪贴板' },
     ],
@@ -34,8 +35,10 @@ const groups = [
   {
     title: '命令',
     items: [
-      { keys: [':edit'], desc: '在 $EDITOR 中打开聚焦的文件' },
-      { keys: [':submit'], desc: '推送评审到 GitHub、GitLab、Gitea、Bitbucket、Azure DevOps 或 Gerrit' },
+      { keys: [':w', ':wq', ':q'], desc: '保存 / 保存并退出 / 退出' },
+      { keys: [':submit'], desc: '推送评审到 GitHub、GitLab、Gitea/Forgejo、Bitbucket、Azure DevOps 或 Gerrit' },
+      { keys: [':summary'], desc: '汇总所有本地草稿评论，j / k 选择，Enter 跳转' },
+      { keys: [':ready', ':draft'], desc: '把 PR 标记为可审查 / 转回草稿' },
       { keys: [':theme'], desc: '打开实时预览的主题选择器（/ 筛选）；:theme <name> 直接应用' },
       { keys: ['Tab'], desc: '在 : 提示符中补全或循环命令' },
       { keys: ['?'], desc: '切换完整帮助' },

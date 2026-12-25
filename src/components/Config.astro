@@ -3,11 +3,11 @@ import CodeBlock from './CodeBlock.astro';
 
 const themes = [
   'dark', 'light', 'ayu-light', 'ayu-mirage', 'onedark',
-  'github-light', 'github-dark', 'catppuccin-latte', 'catppuccin-frappe',
-  'catppuccin-macchiato', 'catppuccin-mocha', 'everforest-dark', 'everforest-light',
-  'gruvbox-dark', 'gruvbox-light', 'nord-dark', 'nord-light',
-  'nord-dark-high-contrast', 'nord-light-high-contrast', 'solarized-light',
-  'solarized-dark', 'tokyo-night-storm', 'tokyo-night-day',
+  'github-light', 'github-dark', 'github-dark-colorblind',
+  'catppuccin-latte', 'catppuccin-frappe', 'catppuccin-macchiato', 'catppuccin-mocha',
+  'everforest-dark', 'everforest-light', 'gruvbox-dark', 'gruvbox-light',
+  'nord-dark', 'nord-light', 'nord-dark-high-contrast', 'nord-light-high-contrast',
+  'solarized-light', 'solarized-dark', 'tokyo-night-storm', 'tokyo-night-day',
 ];
 ---
 
@@ -22,15 +22,19 @@ const themes = [
   <div class="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
     <div class="min-w-0" data-reveal>
       <CodeBlock
-        code={`theme = "catppuccin-mocha"
+        code={`theme = "catppuccin-mocha"   # 24 个内置主题，或自定义主题
 diff_view = "side-by-side"   # 或 "unified"
-ignore_whitespace = false    # 忽略本地 VCS diff 中的所有空白
-appearance = "system"        # 或 "dark" / "light"
-mouse = true
-leader = ";"                  # 可配置的 leader 快捷键前缀
-editor = "nvim"               # \`e\` / \`:edit\` 使用的编辑器；覆盖 $EDITOR
-comment_vim = false           # 在评审评论框中使用 vim 模态编辑
-relative_line_numbers = false # 在 diff 行号槽显示渲染行的相对距离`}
+editor = "nvim"              # e / :edit 使用的编辑器；覆盖 $EDITOR
+leader = ";"                 # leader 快捷键前缀
+copy_on_quit = "ask"         # :wq 退出前是否复制；always / never
+
+[keys.normal]                # 重新绑定任意按键
+"<C-s>" = "submit"
+
+[[comment_types]]            # 可选；默认评论不带类型
+id = "issue"
+color = "red"
+definition = "must fix before merge"`}
         lang="toml"
         title="config.toml"
       />
@@ -41,7 +45,7 @@ relative_line_numbers = false # 在 diff 行号槽显示渲染行的相对距离
     </div>
 
     <div class="rounded-xl border border-zinc-950/[0.07] bg-white/60 p-6 dark:border-white/[0.07] dark:bg-white/[0.02]" data-reveal style="--reveal-delay: 120ms">
-      <h3 class="text-lg font-semibold tracking-tight">内置主题</h3>
+      <h3 class="text-lg font-semibold tracking-tight">24 个内置主题</h3>
       <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
         在 tuicr 内部用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:theme</code> 打开实时预览的主题选择器（<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">/</code> 筛选），<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:theme &lt;name&gt;</code> 直接应用。仅会话内有效，要在 config.toml 中设置才能保留。
       </p>

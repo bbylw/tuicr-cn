@@ -6,44 +6,47 @@ const clusters = [
   {
     title: '发起审查',
     items: [
-      { cmd: 'tuicr', desc: '从提交选择器中选择' },
-      { cmd: 'tuicr tui', desc: '同一个 TUI，显式子命令' },
-      { cmd: 'tuicr -w', desc: '未提交的改动（跳过选择器）' },
-      { cmd: 'tuicr -r main..HEAD', desc: '提交区间' },
+      { cmd: 'tuicr', desc: '打开目标选择器，从提交、PR 或已保存会话开始' },
+      { cmd: 'tuicr -w', desc: '审查未提交的改动（跳过选择器）' },
+      { cmd: 'tuicr -r main..HEAD', desc: '审查一个提交区间' },
+      { cmd: 'tuicr -r main..HEAD --file notes.md', desc: '把未跟踪笔记并入同一次评审' },
+      { cmd: 'tuicr --file README.md --line 42', desc: '标注任意文件，从第 42 行开始' },
     ],
   },
   {
     title: '远程评审',
     items: [
-      { cmd: 'tuicr pr 125', desc: 'GitHub、Gitea、Bitbucket 或 Azure DevOps 的 PR，或 Gerrit change' },
-      { cmd: 'tuicr pr 125 --remote up', desc: '使用具名 Git remote 的 fetch URL' },
-      { cmd: 'tuicr mr 125', desc: 'GitLab MR' },
-      { cmd: 'tuicr tui pr 125', desc: '通过显式 TUI 子命令发起 GitHub PR' },
-      { cmd: 'tuicr tui mr 125', desc: '通过显式 TUI 子命令发起 GitLab MR' },
+      { cmd: 'tuicr pr', desc: '当前分支对应的 PR' },
+      { cmd: 'tuicr pr 125', desc: '任意受支持 forge 上的 PR/MR/change；tuicr mr 是别名' },
+      { cmd: 'tuicr pr owner/repo#125', desc: '用 owner/repo#N 引用另一个项目' },
+      { cmd: 'tuicr pr <URL>', desc: '直接传入 PR/MR/change 的 URL' },
+      { cmd: 'tuicr pr 125 --remote up', desc: '使用具名 remote 的 fetch URL' },
     ],
   },
   {
     title: '导出与会话',
     items: [
-      { cmd: 'tuicr --stdout', desc: '把评审管道输出到 stdout' },
-      { cmd: 'tuicr review list', desc: '列出已保存的本地评审会话' },
+      { cmd: 'tuicr --stdout', desc: '把评审 markdown 打印到 stdout' },
+      { cmd: 'tuicr --stdin', desc: '从 stdin 读取 unified diff，可作 git pager.diff' },
+      { cmd: 'tuicr skill export .agents/skills/tuicr', desc: '安装内置代理 skill' },
+      { cmd: 'tuicr review list', desc: '列出已保存的评审，含 active 状态' },
+      { cmd: 'tuicr review prune --empty --dry-run', desc: '预览空会话清理' },
       { cmd: 'tuicr update', desc: '更新当前安装' },
-      { cmd: 'tuicr update 0.18.0', desc: '安装一个已知可用的版本' },
     ],
   },
 ];
 
 const workflow = [
   { icon: 'ph:arrows-down-up-bold', key: 'j / k', action: '在连续 diff 中导航' },
-  { icon: 'ph:chat-circle-bold', key: 'c', action: '添加评论' },
-  { icon: 'ph:copy-bold', key: 'y', action: '复制评审到剪贴板' },
-  { icon: 'ph:paper-plane-tilt-bold', key: ':submit', action: '推送到六大平台' },
+  { icon: 'ph:chat-circle-bold', key: 'c', action: '添加评论；先按 v 选区间，s 写代码建议' },
+  { icon: 'ph:copy-bold', key: 'y', action: '复制评审给编码代理' },
+  { icon: 'ph:paper-plane-tilt-bold', key: ':submit', action: '推送到 PR 的 forge' },
 ];
 ---
 
 <section id="quickstart" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
   <div class="max-w-2xl" data-reveal>
-    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>三十秒进入审查</h2>
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"><span class="h2-bar" aria-hidden="true"></span>60 秒上手</h2>
     <p class="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
       所有标志位、环境变量和退出码见 <a class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400" href="https://github.com/agavra/tuicr/blob/main/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md</a>。
     </p>
@@ -58,7 +61,7 @@ const workflow = [
         <ul class="divide-y divide-zinc-950/[0.05] dark:divide-white/[0.05]">
           {cluster.items.map((item) => (
             <li class="py-3 first:pt-0 last:pb-0">
-              <code class="block font-mono text-[0.8125rem] font-medium text-zinc-900 dark:text-zinc-100">{item.cmd}</code>
+              <code class="block font-mono text-[0.8125rem] font-medium break-words text-zinc-900 dark:text-zinc-100">{item.cmd}</code>
               <p class="mt-1 text-[0.8125rem] leading-snug text-zinc-500 dark:text-zinc-400">{item.desc}</p>
             </li>
           ))}
@@ -83,9 +86,7 @@ const workflow = [
       ))}
     </div>
     <p class="mt-5 border-t border-zinc-950/[0.06] pt-4 text-sm leading-relaxed text-zinc-600 dark:border-white/[0.06] dark:text-zinc-400">
-      重新打开之前审查过的 pull request 时，只要元数据可用，tuicr 会预选出自上次提交评审以来更新的提交；已被该评审覆盖的提交在行内选择器中会标上 <code class="font-mono text-[0.8125rem]">✓</code>。
-      审查过程中使用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:summary</code> 可显示所有待处理的本地草稿评论。
-      tuicr 自动检测 git、jj 或 mercurial；SHA-256 的 Git 仓库会自动使用 Git CLI 后端，普通 SHA-1 仓库默认使用 libgit2。
+      重新打开同一目标时，评论和已审查标记都还在。审查过程中用 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:summary</code> 汇总所有本地草稿评论，<code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:ready</code> 和 <code class="rounded bg-zinc-950/[0.05] px-1.5 py-0.5 font-mono text-[0.8125rem] dark:bg-white/[0.06]">:draft</code> 切换 PR 的就绪状态。git、jj 和 Mercurial 会自动识别。
     </p>
   </div>
 </section>

@@ -73,7 +73,7 @@ export default function InstallTabs() {
               }`}
             >
               <Icon weight="bold" size={15} />
-              <span className="hidden sm:inline">{t.label}</span>
+              <span className="text-[11px] sm:text-sm">{t.label}</span>
             </button>
           );
         })}

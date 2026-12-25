@@ -44,4 +44,16 @@ const html = await codeToHtml(code.replace(/\n$/, ''), {
   .codeblock pre.shiki span {
     color: var(--shiki-dark);
   }
+
+  /* On narrow screens, wrap code instead of hiding it behind a horizontal scroll. */
+  @media (max-width: 639px) {
+    .codeblock {
+      overflow-x: hidden;
+    }
+    .codeblock pre.shiki {
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
 </style>

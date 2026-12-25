@@ -19,7 +19,7 @@ import { Icon } from 'astro-icon/components';
         带 <span class="bg-gradient-to-r from-accent-600 to-accent-400 bg-clip-text text-transparent dark:from-accent-400 dark:to-accent-300">vim 键绑定</span>的<br />代码审查 TUI
       </h1>
       <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
-        在一个滚动流里浏览每个改动文件，写 PR 风格评论，一键推送到 GitHub、GitLab、Gitea 等六大平台。
+        在一个滚动流里审查任何 diff：自己的改动、同伴的 PR，或编码代理的产出。写 PR 风格评论，再推送到六个 forge，或复制给代理。
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
@@ -34,7 +34,6 @@ import { Icon } from 'astro-icon/components';
           class="inline-flex items-center gap-2 rounded-lg border border-zinc-950/[0.12] px-5 py-2.5 text-sm font-semibold text-zinc-800 transition-[color,background-color,border-color,scale] hover:border-zinc-950/25 hover:bg-zinc-950/[0.03] active:scale-[0.98] dark:border-white/15 dark:text-zinc-100 dark:hover:bg-white/[0.06]"
         >
           快速开始
-          <Icon name="ph:arrow-right-bold" class="size-4" />
         </a>
       </div>
     </div>
@@ -49,7 +48,7 @@ import { Icon } from 'astro-icon/components';
         </div>
         <img
           src="/tuicr-demo.gif"
-          alt="tuicr 界面演示：在终端中浏览连续 diff 并添加评论"
+          alt="tuicr 界面演示：在终端中浏览连续 diff、添加行内评论并导出评审"
           width="1051"
           height="631"
           decoding="async"
@@ -59,8 +58,8 @@ import { Icon } from 'astro-icon/components';
           style="filter: brightness(1.5) contrast(1.06) saturate(1.15)"
         />
       </div>
-      <p class="mt-3 text-center font-mono text-xs text-zinc-400 dark:text-zinc-500">
-        连续 diff 流 · 行内评论 · vim 导航
+      <p class="mt-3 text-center font-mono text-xs text-zinc-500 dark:text-zinc-500">
+        连续 diff 流 · 行内评论 · 代理可读导出
       </p>
     </div>
   </div>

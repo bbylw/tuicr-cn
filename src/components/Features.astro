@@ -5,33 +5,45 @@ const features = [
   {
     icon: 'ph:columns-bold',
     title: '连续 diff 流',
-    desc: 'GitHub 风格的连续 diff。在一个滚动流里浏览每一个被改动的文件，不必在文件间来回跳转。',
+    desc: 'GitHub 风格的连续 diff。每个改动文件在同一个滚动流里经过，用 { 和 } 在文件之间跳转。',
     span: 'lg:col-span-2',
   },
   {
+    icon: 'ph:file-plus-bold',
+    title: '未跟踪文件并排',
+    desc: '未跟踪文件与代码并排出现；用 -r 与 --file 把本地笔记、清单放进同一条 diff 流，评论会一起导出。',
+    span: '',
+  },
+  {
     icon: 'ph:chat-teardrop-text-bold',
-    title: '四层评论',
-    desc: '在行、区间、文件、评审四个层级添加 PR 风格的评论，覆盖从细节到整体的全部反馈。',
+    title: 'PR 风格评论',
+    desc: '在行、区间、文件、评审四个层级评论。可视模式选中多行后按 s，直接写出可应用的代码建议。',
+    span: '',
+  },
+  {
+    icon: 'ph:file-code-bold',
+    title: '生成文件默认折叠',
+    desc: '.gitattributes 标记的生成文件默认折叠成一行，按 Space 展开；代码噪声不再淹没真正的改动。',
     span: '',
   },
   {
     icon: 'ph:checks-bold',
     title: '评审跟踪',
-    desc: '以文件或 hunk 为粒度跟踪审查进度，跨会话持久化保存，下次打开继续。',
+    desc: '以文件或 hunk 为粒度标记已审查，进度跨会话保留。重新打开同一目标，评论和标记都还在。',
     span: '',
-  },
-  {
-    icon: 'ph:arrow-square-out-bold',
-    title: '六平台导出',
-    desc: '将真实评审推送到 GitHub、GitLab、Gitea、Bitbucket、Azure DevOps 或 Gerrit。',
-    span: '',
-    logos: true,
   },
   {
     icon: 'ph:plugs-connected-bold',
-    title: '多引擎支持',
-    desc: '自动检测 git、jj 和 mercurial。可审查未提交的改动、提交区间，或任意远程 PR。',
+    title: '多引擎与 stdin',
+    desc: '自动检测 git、jj 和 Mercurial；未提交改动、提交区间、stdin diff 或任意 forge 的 PR/MR 都能进入同一个界面。',
     span: '',
+  },
+  {
+    icon: 'ph:paper-plane-tilt-bold',
+    title: '两条出口',
+    desc: '把真实行内评审推送到 GitHub、GitLab、Gitea/Forgejo、Bitbucket、Azure DevOps 或 Gerrit；也可以复制带编号的 markdown，交给任意编码代理。',
+    span: 'lg:col-span-2',
+    logos: true,
   },
 ];
 
@@ -78,6 +90,29 @@ const platforms = ['github', 'gitlab', 'gitea', 'bitbucket', 'azuredevops', 'ger
           </div>
         )}
 
+        {f.title === '未跟踪文件并排' && (
+          <div class="mt-5 flex flex-wrap gap-2">
+            {['notes.md', 'checklist.md', '+ untracked'].map((file) => (
+              <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">{file}</span>
+            ))}
+          </div>
+        )}
+
+        {f.title === 'PR 风格评论' && (
+          <div class="mt-5 flex flex-wrap gap-2">
+            {['c 行评论', 'v 区间', 's 代码建议'].map((key) => (
+              <span class="rounded-md border border-accent-500/25 bg-accent-500/[0.07] px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">{key}</span>
+            ))}
+          </div>
+        )}
+
+        {f.title === '生成文件默认折叠' && (
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">[generated]</span>
+            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">Space 展开</span>
+          </div>
+        )}
+
         {f.logos && (
           <div class="mt-5 flex flex-wrap items-center gap-3">
             {platforms.map((p) => (
@@ -87,6 +122,8 @@ const platforms = ['github', 'gitlab', 'gitea', 'bitbucket', 'azuredevops', 'ger
                 class="size-5 opacity-70 transition-opacity group-hover:opacity-100"
               />
             ))}
+            <span class="ml-1 rounded-md border border-accent-500/25 bg-accent-500/[0.07] px-2 py-1 font-mono text-[0.6875rem] text-accent-700 dark:text-accent-300">y · :clip</span>
+            <span class="rounded-md border border-zinc-950/10 px-2 py-1 font-mono text-[0.6875rem] text-zinc-500 dark:border-white/10 dark:text-zinc-400">--stdout</span>
           </div>
         )}
 
@@ -98,9 +135,9 @@ const platforms = ['github', 'gitlab', 'gitea', 'bitbucket', 'azuredevops', 'ger
           </div>
         )}
 
-        {f.title === '多引擎支持' && (
+        {f.title === '多引擎与 stdin' && (
           <div class="mt-5 flex flex-wrap gap-2">
-            {['git', 'jj', 'mercurial'].map((vcs) => (
+            {['git', 'jj', 'mercurial', 'stdin'].map((vcs) => (
               <span class="rounded-md border border-zinc-950/10 bg-zinc-950/[0.03] px-2 py-1 font-mono text-[0.6875rem] text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">{vcs}</span>
             ))}
           </div>

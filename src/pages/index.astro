@@ -10,10 +10,9 @@ import Export from '../components/Export.astro';
 import Integrators from '../components/Integrators.astro';
 import Config from '../components/Config.astro';
 import Keybindings from '../components/Keybindings.astro';
-import { Icon } from 'astro-icon/components';
 ---
 
-<Layout title="tuicr — 带 vim 键绑定的代码审查 TUI" description="tuicr 是一个带有 vim 键绑定的终端代码审查工具，可导出到 GitHub、GitLab、Gitea、Bitbucket、Azure DevOps、Gerrit 或剪贴板。">
+<Layout title="tuicr — 带 vim 键绑定的代码审查 TUI" description="tuicr 是带 vim 键绑定的终端代码审查工具：像审 Pull Request 一样审查任何 diff，把评论推送到 GitHub、GitLab、Gitea/Forgejo、Bitbucket、Azure DevOps、Gerrit，或复制给编码代理。">
   <Hero />
   <Marquee />
   <Features />
@@ -38,15 +37,14 @@ import { Icon } from 'astro-icon/components';
         href="https://www.coderabbit.ai/"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-3 rounded-xl border border-zinc-950/[0.08] bg-white/60 px-5 py-4 transition-colors hover:border-accent-500/40 dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:border-accent-500/40"
+        class="flex w-full max-w-md items-center justify-center gap-3 rounded-xl border border-zinc-950/[0.08] bg-white/60 px-5 py-4 transition-colors hover:border-accent-500/40 dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:border-accent-500/40 sm:inline-flex sm:w-auto sm:justify-start"
         aria-label="CodeRabbit"
       >
-        <picture>
+        <picture class="min-w-0">
           <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agavra/tuicr/main/public/sponsors/coderabbit-dark.svg" />
-          <img src="https://raw.githubusercontent.com/agavra/tuicr/main/public/sponsors/coderabbit-light.svg" alt="CodeRabbit" height="40" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/agavra/tuicr/main/public/sponsors/coderabbit-light.svg" alt="CodeRabbit" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain sm:h-10" />
         </picture>
-        <span class="text-sm text-zinc-500 dark:text-zinc-400">AI 代码审查</span>
-        <Icon name="ph:arrow-square-out-bold" class="size-4 text-zinc-400" />
+        <span class="hidden shrink-0 text-sm text-zinc-500 dark:text-zinc-400 sm:inline">AI 代码审查</span>
       </a>
     </div>
   </section>
